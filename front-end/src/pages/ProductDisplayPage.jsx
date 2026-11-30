@@ -1,248 +1,563 @@
+
 // import React, { useEffect, useRef, useState } from "react";
 // import { useParams } from "react-router-dom";
+// import {
+//   FaAngleRight,
+//   FaAngleLeft,
+// } from "react-icons/fa";
+// import {
+//   FiCalendar,
+//   FiTag,
+//   FiTruck,
+//   FiAward,
+//   FiGrid,
+// } from "react-icons/fi";
+
 // import SummaryApi from "../components/Common/SummerCommon";
 // import AxiosToastError from "../utils/AxiosToatsError";
 // import Axios from "../utils/Axios";
-// import { FaAngleRight } from "react-icons/fa";
-// import { FaAngleLeft } from "react-icons/fa";
 // import { DisplayPriceInRupees } from "../utils/DisplayPriceInRupees";
 // import Divider from "../components/Divider";
-// import image1 from "../assets/minute_delivery.png"
-// import image2 from "../assets/Best_Prices_Offers.png"
-// import image3 from "../assets/Wide_Assortment.png"
+// import image1 from "../assets/minute_delivery.png";
+// import image2 from "../assets/Best_Prices_Offers.png";
+// import image3 from "../assets/Wide_Assortment.png";
 // import { pricewithDiscount } from "../utils/PriceWithDiscount";
 // import AddToCartButton from "../components/AddToCartButton";
 // import { formatProductDate } from "../utils/FormatDate";
+
 // const ProductDisplayPage = () => {
-
-//   // const {product} = useParams()
-//   // const decodedProduct = decodeURIComponent(product)
-//   // console.log(decodedProduct)
-
 //   const params = useParams();
-//   let producrId = params?.product?.split("-")?.slice(-1)[0];
+//   const productId = params?.product?.split("-")?.slice(-1)[0];
+
 //   const [data, setData] = useState({
 //     name: "",
 //     image: [],
-//   })
-//   const [image,setImage] = useState(0)
-//   const [loading, setLoading] = useState(false);
-//   const imageContainer = useRef()
-//   const fetchProductDetails = async()=> {
-//     try {
-//       const response = await Axios({
-//         ...SummaryApi.getProductDetails,
-//         data : {
-//           productId : producrId
+//     more_details: {},
+//   });
+
+//   const [image, setImage] = useState(0);
+//   const [loading, setLoading] = useState(true);
+
+//   const imageContainer = useRef(null);
+
+//   // Fetch Product Details
+//   useEffect(() => {
+//     const fetchProductDetails = async () => {
+//       if (!productId) return;
+
+//       try {
+//         setLoading(true);
+
+//         const response = await Axios({
+//           ...SummaryApi.getProductDetails,
+//           data: {
+//             productId,
+//           },
+//         });
+
+//         const responseData = response?.data;
+
+//         if (responseData?.success) {
+//           setData(responseData.data);
+//           setImage(0);
 //         }
-//       })
-
-//       const { data : responseData } = response
-
-//       if (responseData.success) {
-//         setData(responseData.data)
+//       } catch (error) {
+//         AxiosToastError(error);
+//       } finally {
+//         setLoading(false);
 //       }
-//     } catch (error) {
-//       AxiosToastError(error);
-//     } finally {
-//       setLoading(false);
-//     }
+//     };
+
+//     fetchProductDetails();
+//   }, [productId]);
+
+//   // Thumbnail Slider Controls
+//   const handleScrollRight = () => {
+//     imageContainer.current?.scrollBy({
+//       left: 180,
+//       behavior: "smooth",
+//     });
 //   };
 
-//   useEffect(()=>{
-//    fetchProductDetails()
-//   },[params])
+//   const handleScrollLeft = () => {
+//     imageContainer.current?.scrollBy({
+//       left: -180,
+//       behavior: "smooth",
+//     });
+//   };
 
-// const handleScrollRight = ()=>{
-//   imageContainer.current.scrollLeft += 100
-// }
+//   // Reusable Product Details
+//   const ProductAdditionalDetails = () => (
+//     <div className="grid gap-4">
+//       <div>
+//         <h3 className="mb-1 font-semibold text-gray-800 dark:text-white">
+//           Description
+//         </h3>
 
-// const handleScrollLeft = ()=>{
-//   imageContainer.current.scrollLeft -= 100
-// }
-// // console.log("product data", data)
+//         <p className="text-sm sm:text-base leading-7 text-gray-600 dark:text-gray-300 break-words">
+//           {data.description || "No description available."}
+//         </p>
+//       </div>
+
+//       <div>
+//         <h3 className="mb-1 font-semibold text-gray-800 dark:text-white">
+//           Unit
+//         </h3>
+
+//         <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300">
+//           {data.unit || "-"}
+//         </p>
+//       </div>
+
+//       {data?.more_details &&
+//         Object.keys(data.more_details).map((element) => (
+//           <div key={element}>
+//             <h3 className="mb-1 font-semibold text-gray-800 dark:text-white break-words">
+//               {element}
+//             </h3>
+
+//             <p className="text-sm sm:text-base leading-7 text-gray-600 dark:text-gray-300 break-words">
+//               {data.more_details[element]}
+//             </p>
+//           </div>
+//         ))}
+//     </div>
+//   );
+
+//   const features = [
+//     {
+//       image: image1,
+//       icon: FiTruck,
+//       title: "Superfast Delivery",
+//       description:
+//         "Get your order delivered to your doorstep at the earliest from stores near you.",
+//     },
+//     {
+//       image: image2,
+//       icon: FiAward,
+//       title: "Best Prices & Offers",
+//       description:
+//         "Enjoy great prices and exclusive offers on your favorite products.",
+//     },
+//     {
+//       image: image3,
+//       icon: FiGrid,
+//       title: "Wide Assortment",
+//       description:
+//         "Explore a wide range of products across food, personal care and household essentials.",
+//     },
+//   ];
+
 //   return (
-//    <section className="container mx-auto p-4 grid lg:grid-cols-2">
-//         <div className="">
-//            <div id="boss" className="bg-white lg:min-h-[65vh] lg:max-h-[65vh] rounded min-h-56 max-h-56 h-full w-full">
-//              <img src={data.image[image]}
-//               alt=""
-//               className="h-full w-full object-scale-down"/>
+//     <section
+//       className="
+//         container mx-auto
+//         w-full max-w-full
+//         overflow-x-hidden
+//         px-3 sm:px-5 lg:px-6
+//         py-5 sm:py-7
+//       "
+//     >
+//       {loading ? (
+//         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 animate-pulse">
+//           <div className="h-72 sm:h-96 lg:h-[550px] rounded-2xl bg-gray-200 dark:bg-neutral-800" />
 
-//            </div>
-//            <div className="flex items-center justify-center gap-3 my-2">
-//             {
-//               data.image.map((img,index)=>{
-//                 return(
-//                  <div key={img+index+"point"} className={`bg-slate-100 my-2 w-3 h-3 lg:w-5 lg:h-5 rounded-full ${index === image && "bg-slate-300"}`}>
-
-//                  </div>
-//                 )
-//               })
-//             }
-//            </div>
-//            <div className="grid relative">
-//               <div ref={imageContainer} className="flex gap-4 justify-center items-center z-10 relative w-full overflow-x-auto scrollbar-none">
-//                   {
-//                   data.image.map((img,index)=>{
-//                     return(
-//                    <div id="div-nono-imgs" className='w-20 h-20 min-h-20 min-w-20 scr cursor-pointer shadow-md' key={img+index}>
-//                     <img src={img}
-//                     alt="min-product"
-//                     onClick={()=>setImage(index)}
-//                     className="h-full w-full object-scale-down"
-//                     id="imgs-nono"
-//                      />
-
-//                    </div>
-//                     )
-//                   })
-//                   }
-//               </div>
-//               <div className="w-full -ml-3 h-full hidden lg:flex justify-between absolute items-center">
-//                 <button onClick={handleScrollLeft} className="z-10 bg-white relative p-1 rounded-full shadow-lg cursor-pointer">
-//                 <FaAngleLeft />
-
-//                 </button>
-//                 <button onClick={handleScrollRight} className="z-10 bg-white relative p-1 rounded-full shadow-lg cursor-pointer">
-//                   <FaAngleRight />
-//                 </button>
-//               </div>
-//            </div>
-//            <div>
-
-//            </div>
-
-//            <div className="dark:text-cyan-200 my-4 hidden lg:grid gap-3">
-//              <div>
-//                 <p className="font-semibold">Description</p>
-//                 <p className="text-base">{data.description}</p>
-//              </div>
-//              <div>
-//                 <p className="font-semibold">Unit</p>
-//                 <p className="text-base">{data.unit}</p>
-//              </div>
-//              {
-//               data?.more_details && Object.keys(data?.more_details).map((element,index)=>{
-//                 return(
-//                   <div key={element+"more_details"+index}>
-//                       <p className="font-semibold">{element}</p>
-//                       <p className="text-base">{data?.more_details[element]}</p>
-//                   </div>
-//                 )
-//               })
-//              }
-//            </div>
+//           <div className="space-y-5 py-4">
+//             <div className="h-6 w-32 rounded-lg bg-gray-200 dark:bg-neutral-800" />
+//             <div className="h-10 w-3/4 rounded-lg bg-gray-200 dark:bg-neutral-800" />
+//             <div className="h-6 w-1/3 rounded-lg bg-gray-200 dark:bg-neutral-800" />
+//             <div className="h-20 rounded-xl bg-gray-200 dark:bg-neutral-800" />
+//             <div className="h-12 w-40 rounded-xl bg-gray-200 dark:bg-neutral-800" />
+//           </div>
 //         </div>
-
-//         <div className="p-4 lg:pl-7 text-base lg:text-lg flex justify-center items-center flex-col">
-//           <p className="bg-green-300 w-fit px-2 py-2 rounded-full dark:bg-sky-400">
-//             {formatProductDate(data.createdAt)}
-//           </p>
-//             <h2 className="text-lg font-semibold lg:text-3xl dark:text-white">{data.name}</h2>
-//             <p className="dark:text-white">{data.unit}</p>
-//             <Divider/>
-//             <div className="">
-//               <p className="dark:text-blue-400">Price</p>
-//             <div className="flex items-center gap-2 lg:gap-4 col">
-//                 <div className="border border-green-500 dark:border-sky-300 px-4 py-2 bg-green-200 dark:bg-black/40 rounded w-fit">
-//                       <p className="font-semibold text-lg lg:text-xl dark:text-white">{DisplayPriceInRupees(pricewithDiscount(data.price,data.discount))}</p>
-//                 </div>
-//                 {
-//                   data.discount && (
-//                     <p className="line-through dark:text-white/60">{DisplayPriceInRupees(data.price)}</p>
-//                   )
-//                 }
-//                 {
-//                   data.discount && (
-//                     <p className="font-bold text-green-600 dark:text-sky-300 lg:text-2xl">{data.discount}% <span className="text-base text-neutral-500 dark:text-gray-500">Discount</span></p>
-
-//                   )
-//                 }
-//             </div>
-
-//             </div>
-//              {
-//               data.stock === 0 ? (
-//                 <p className="text-lg text-red-500 my-2">Out Of stock</p>
+//       ) : (
+//         <div
+//           className="
+//             grid grid-cols-1
+//             lg:grid-cols-2
+//             gap-6 lg:gap-10
+//             items-start
+//           "
+//         >
+//           {/* ================= LEFT SIDE ================= */}
+//           <div className="w-full min-w-0">
+//             {/* Main Product Image */}
+//             <div
+//               className="
+//                 relative
+//                 flex items-center justify-center
+//                 w-full
+//                 h-72 sm:h-96
+//                 lg:h-[550px]
+//                 overflow-hidden
+//                 rounded-2xl
+//                 border border-gray-200
+//                 bg-white
+//                 p-4
+//                 shadow-sm
+//                 dark:border-gray-700
+//                 dark:bg-neutral-800
+//               "
+//             >
+//               {data.image?.length > 0 ? (
+//                 <img
+//                   src={data.image[image] || data.image[0]}
+//                   alt={data.name || "Product"}
+//                   className="
+//                     w-full h-full
+//                     object-contain
+//                     transition-transform duration-500
+//                   "
+//                 />
 //               ) : (
-//                 // <button className="my-4 px-4 py-1 bg-green-600 hover:bg-green-700 cursor-pointer text-white rounded">Add</button>
-//                 <div className="my-4">
-//                   <AddToCartButton data={data}/>
+//                 <div className="text-sm text-gray-400">
+//                   No product image available
+//                 </div>
+//               )}
 
+//               {data.discount > 0 && (
+//                 <div
+//                   className="
+//                     absolute top-4 left-4
+//                     flex items-center gap-1.5
+//                     rounded-full
+//                     bg-red-500
+//                     px-3 py-1.5
+//                     text-xs font-bold
+//                     text-white
+//                     shadow-md
+//                   "
+//                 >
+//                   <FiTag size={13} />
+//                   {data.discount}% OFF
 //                 </div>
-//               )
-//              }
-//             <h2 className="font-semibold dark:text-white/70">Why shop from Marmar?</h2>
-//             <div>
-//                 <div className="flex items-center gap-4 my-4">
-//                     <img src={image1}
-//                     alt="superfast delivery"
-//                      className="h-20 w-20"
-//                     />
-//                     <div className="dark:text-white/60">
-//                       <div className="font-semibold">Superfast Delivery</div>
-//                       <p>Get your order delivered to your doorstep at the earliest frpm dark stores near you..</p>
-//                     </div>
-//                 </div>
+//               )}
 
-//                 <div className="flex items-center gap-4 my-4">
-//                     <img src={image2}
-//                     alt="Best prices offers"
-//                      className="h-20 w-20"
-//                     />
-//                     <div className="dark:text-white/60">
-//                       <div className="font-semibold">Best Prices & Offers</div>
-//                       <p>Best price destination with offers directly from the nanufacturers.</p>
-//                     </div>
+//               {data.stock === 0 && (
+//                 <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
+//                   <span className="rounded-full bg-white px-5 py-2 text-sm font-bold text-red-600 shadow-lg">
+//                     Out Of Stock
+//                   </span>
 //                 </div>
-//                 <div className="flex items-center gap-4 my-4">
-//                     <img src={image3}
-//                     alt="Wide Assortment"
-//                      className="h-20 w-20"
-//                     />
-//                     <div className="dark:text-white/60">
-//                       <div className="font-semibold">Wide Assortment</div>
-//                       <p>Choose from 5000+ products across food personal care, household & other categories</p>
-//                     </div>
-//                 </div>
+//               )}
 //             </div>
 
-//             {/* only mobile */}
-//             <div className="dark:text-cyan-200 my-4 grid gap-3">
-//              <div>
-//                 <p className="font-semibold">Description</p>
-//                 <p className="text-base">{data.description}</p>
-//              </div>
-//              <div>
-//                 <p className="font-semibold">Unit</p>
-//                 <p className="text-base">{data.unit}</p>
-//              </div>
-//              {
-//               data?.more_details && Object.keys(data?.more_details).map((element,index)=>{
-//                 return(
-//                   <div key={element+"more_details"+index}>
-//                       <p className="font-semibold">{element}</p>
-//                       <p className="text-base">{data?.more_details[element]}</p>
-//                   </div>
-//                 )
-//               })
-//              }
-//            </div>
+//             {/* Thumbnail Slider */}
+//             {data.image?.length > 1 && (
+//               <div className="relative mt-4 w-full min-w-0">
+//                 <div
+//                   ref={imageContainer}
+//                   className="
+//                     flex items-center
+//                     gap-3
+//                     w-full
+//                     overflow-x-auto
+//                     overflow-y-hidden
+//                     scroll-smooth
+//                     scrollbar-none
+//                     px-1 py-2
+//                   "
+//                 >
+//                   {data.image.map((img, index) => (
+//                     <button
+//                       type="button"
+//                       onClick={() => setImage(index)}
+//                       key={img + index}
+//                       aria-label={`Show image ${index + 1}`}
+//                       aria-pressed={image === index}
+//                       className={`
+//                         relative
+//                         flex-shrink-0
+//                         w-16 h-16
+//                         sm:w-20 sm:h-20
+//                         overflow-hidden
+//                         rounded-xl
+//                         border-2
+//                         bg-white
+//                         p-1
+//                         transition-all duration-200
+//                         dark:bg-neutral-800
+//                         ${image === index
+//                           ? "border-green-500 shadow-md dark:border-green-400"
+//                           : "border-gray-200 hover:border-green-300 dark:border-gray-700"
+//                         }
+//                       `}
+//                     >
+//                       <img
+//                         src={img}
+//                         alt={`Product thumbnail ${index + 1}`}
+//                         className="w-full h-full object-contain"
+//                       />
+//                     </button>
+//                   ))}
+//                 </div>
 
+//                 {/* Slider Arrows */}
+//                 <div className="hidden lg:flex absolute inset-y-0 left-0 right-0 items-center justify-between pointer-events-none">
+//                   <button
+//                     type="button"
+//                     onClick={handleScrollLeft}
+//                     aria-label="Scroll thumbnails left"
+//                     className="
+//                       pointer-events-auto
+//                       flex items-center justify-center
+//                       w-9 h-9
+//                       rounded-full
+//                       bg-white
+//                       text-gray-700
+//                       shadow-lg
+//                       hover:bg-green-500
+//                       hover:text-white
+//                       transition-colors
+//                       dark:bg-neutral-700
+//                       dark:text-white
+//                     "
+//                   >
+//                     <FaAngleLeft />
+//                   </button>
+
+//                   <button
+//                     type="button"
+//                     onClick={handleScrollRight}
+//                     aria-label="Scroll thumbnails right"
+//                     className="
+//                       pointer-events-auto
+//                       flex items-center justify-center
+//                       w-9 h-9
+//                       rounded-full
+//                       bg-white
+//                       text-gray-700
+//                       shadow-lg
+//                       hover:bg-green-500
+//                       hover:text-white
+//                       transition-colors
+//                       dark:bg-neutral-700
+//                       dark:text-white
+//                     "
+//                   >
+//                     <FaAngleRight />
+//                   </button>
+//                 </div>
+//               </div>
+//             )}
+
+//             {/* Desktop Additional Details */}
+//             <div className="hidden lg:block mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-neutral-800">
+//               <h2 className="mb-5 border-b border-gray-100 pb-3 text-lg font-bold text-gray-800 dark:border-gray-700 dark:text-white">
+//                 Product Information
+//               </h2>
+
+//               <ProductAdditionalDetails />
+//             </div>
+//           </div>
+
+//           {/* ================= RIGHT SIDE ================= */}
+//           <div className="w-full min-w-0 flex flex-col gap-5">
+//             {/* Product Information Card */}
+//             <div
+//               className="
+//                 w-full min-w-0
+//                 rounded-2xl
+//                 border border-gray-200
+//                 bg-white
+//                 p-4 sm:p-6
+//                 shadow-sm
+//                 dark:border-gray-700
+//                 dark:bg-neutral-800
+//               "
+//             >
+//               {/* Product Date */}
+//               <div className="mb-4">
+//                 <span
+//                   className="
+//                     inline-flex items-center gap-2
+//                     rounded-lg
+//                     bg-green-50
+//                     px-3 py-2
+//                     text-xs sm:text-sm
+//                     font-medium
+//                     text-green-700
+//                     dark:bg-blue-500/10
+//                     dark:text-blue-400
+//                   "
+//                 >
+//                   <FiCalendar size={14} />
+//                   {formatProductDate(data.createdAt)}
+//                 </span>
+//               </div>
+
+//               {/* Product Name */}
+//               <h1
+//                 className="
+//                   text-xl sm:text-2xl lg:text-3xl
+//                   font-bold
+//                   leading-relaxed
+//                   text-gray-900
+//                   break-words
+//                   dark:text-white
+//                 "
+//               >
+
+//                 {data.name}
+//               </h1>
+
+//               {/* Unit */}
+//               <p className="mt-2 text-sm sm:text-base text-gray-500 dark:text-gray-400">
+//                 {data.unit}
+//               </p>
+
+//               <div className="my-5">
+//                 <Divider />
+//               </div>
+
+//               {/* Price */}
+//               <div className="w-full">
+//                 <p className="mb-3 text-sm font-semibold text-gray-500 dark:text-gray-400">
+//                   Price
+//                 </p>
+
+//                 <div className="flex flex-wrap items-center gap-3">
+//                   <div
+//                     className="
+//                       rounded-xl
+//                       border border-green-200
+//                       bg-green-50
+//                       px-4 py-3
+//                       dark:border-blue-500/30
+//                       dark:bg-blue-500/10
+//                     "
+//                   >
+//                     <p className="text-xl sm:text-2xl font-bold text-green-700 dark:text-blue-400">
+//                       {DisplayPriceInRupees(
+//                         pricewithDiscount(data.price, data.discount)
+//                       )}
+//                     </p>
+//                   </div>
+
+//                   {data.discount > 0 && (
+//                     <>
+//                       <p className="text-sm sm:text-base text-gray-400 line-through">
+//                         {DisplayPriceInRupees(data.price)}
+//                       </p>
+
+//                       <span className="rounded-lg bg-red-50 px-3 py-2 text-sm font-bold text-red-500 dark:bg-red-500/10 dark:text-red-400">
+//                         Save {data.discount}%
+//                       </span>
+//                     </>
+//                   )}
+//                 </div>
+//               </div>
+
+//               {/* Add To Cart */}
+//               <div className="mt-6">
+//                 {data.stock === 0 ? (
+//                   <p className="rounded-xl bg-red-50 px-4 py-3 text-center font-semibold text-red-600 dark:bg-red-500/10 dark:text-red-400">
+//                     This product is currently unavailable
+//                   </p>
+//                 ) : (
+//                   <AddToCartButton data={data} />
+//                 )}
+//               </div>
+//             </div>
+
+//             {/* Why Shop From NOURY */}
+//             <div
+//               className="
+//                 rounded-2xl
+//                 border border-gray-200
+//                 bg-white
+//                 p-4 sm:p-6
+//                 shadow-sm
+//                 dark:border-gray-700
+//                 dark:bg-neutral-800
+//               "
+//             >
+//               <h2 className="mb-5 text-lg font-bold text-gray-800 dark:text-white">
+//                 Why shop from NOURY?
+//               </h2>
+
+//               <div className="grid gap-5">
+//                 {features.map((feature, index) => {
+//                   const FeatureIcon = feature.icon;
+
+//                   return (
+//                     <div
+//                       key={feature.title}
+//                       className="flex items-center gap-4 min-w-0"
+//                     >
+//                       <div
+//                         className="
+//                           flex-shrink-0
+//                           flex items-center justify-center
+//                           w-16 h-16 sm:w-20 sm:h-20
+//                           rounded-xl
+//                           bg-green-50
+//                           p-2
+//                           dark:bg-neutral-700
+//                         "
+//                       >
+//                         <img
+//                           src={feature.image}
+//                           alt={feature.title}
+//                           className="w-full h-full object-contain"
+//                         />
+//                       </div>
+
+//                       <div className="min-w-0 flex-1">
+//                         <h3 className="flex items-center gap-2 text-sm sm:text-base font-semibold text-gray-800 dark:text-white">
+//                           <FeatureIcon className="shrink-0 text-green-600 dark:text-green-400" />
+//                           {feature.title}
+//                         </h3>
+
+//                         <p className="mt-1 text-xs sm:text-sm leading-6 text-gray-500 dark:text-gray-400">
+//                           {feature.description}
+//                         </p>
+//                       </div>
+//                     </div>
+//                   );
+//                 })}
+//               </div>
+//             </div>
+
+//             {/* Mobile Additional Details */}
+//             <div className="lg:hidden rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm dark:border-gray-700 dark:bg-neutral-800">
+//               <h2 className="mb-5 border-b border-gray-100 pb-3 text-lg font-bold text-gray-800 dark:border-gray-700 dark:text-white">
+//                 Product Information
+//               </h2>
+
+//               <ProductAdditionalDetails />
+//             </div>
+//           </div>
 //         </div>
-//   </section>
-//   )
+//       )}
+//     </section>
+//   );
 // };
 
 // export default ProductDisplayPage;
 
+
+
+
+
 import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  FaAngleRight,
+  FaAngleLeft,
+} from "react-icons/fa";
+import {
+  FiCalendar,
+  FiTag,
+  FiTruck,
+  FiAward,
+  FiGrid,
+} from "react-icons/fi";
+
 import SummaryApi from "../components/Common/SummerCommon";
 import AxiosToastError from "../utils/AxiosToatsError";
 import Axios from "../utils/Axios";
-import { FaAngleRight, FaAngleLeft } from "react-icons/fa";
 import { DisplayPriceInRupees } from "../utils/DisplayPriceInRupees";
 import Divider from "../components/Divider";
 import image1 from "../assets/minute_delivery.png";
@@ -254,688 +569,515 @@ import { formatProductDate } from "../utils/FormatDate";
 
 const ProductDisplayPage = () => {
   const params = useParams();
+  const { t, i18n } = useTranslation();
 
-  const producrId = params?.product?.split("-")?.slice(-1)[0];
+  const isArabic = i18n.language?.startsWith("ar");
+
+  const productId = params?.product?.split("-")?.slice(-1)[0];
 
   const [data, setData] = useState({
     name: "",
     image: [],
+    more_details: {},
   });
 
   const [image, setImage] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const imageContainer = useRef(null);
 
-  const fetchProductDetails = async () => {
-    try {
-      setLoading(true);
-
-      const response = await Axios({
-        ...SummaryApi.getProductDetails,
-        data: {
-          productId: producrId,
-        },
-      });
-
-      const { data: responseData } = response;
-
-      if (responseData.success) {
-        setData(responseData.data);
-      }
-    } catch (error) {
-      AxiosToastError(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // Fetch Product Details
   useEffect(() => {
-    fetchProductDetails();
-  }, [params]);
+    const fetchProductDetails = async () => {
+      if (!productId) {
+        setLoading(false);
+        return;
+      }
 
+      try {
+        setLoading(true);
+
+        const response = await Axios({
+          ...SummaryApi.getProductDetails,
+          data: {
+            productId,
+          },
+        });
+
+        const responseData = response?.data;
+
+        if (responseData?.success) {
+          setData(responseData.data);
+          setImage(0);
+        }
+      } catch (error) {
+        AxiosToastError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProductDetails();
+  }, [productId]);
+
+  // Thumbnail Slider Controls
   const handleScrollRight = () => {
-    if (imageContainer.current) {
-      imageContainer.current.scrollLeft += 100;
-    }
+    imageContainer.current?.scrollBy({
+      left: 180,
+      behavior: "smooth",
+    });
   };
 
   const handleScrollLeft = () => {
-    if (imageContainer.current) {
-      imageContainer.current.scrollLeft -= 100;
-    }
+    imageContainer.current?.scrollBy({
+      left: -180,
+      behavior: "smooth",
+    });
   };
+
+  // Reusable Product Details
+  const ProductAdditionalDetails = () => (
+    <div className="grid gap-4">
+      <div>
+        <h3 className="mb-1 font-semibold text-gray-800 dark:text-white">
+          {t("productDetails.description")}
+        </h3>
+
+        <p className="break-words text-start text-sm leading-7 text-gray-600 sm:text-base dark:text-gray-300">
+          {data.description || t("productDetails.noDescription")}
+        </p>
+      </div>
+
+      <div>
+        <h3 className="mb-1 font-semibold text-gray-800 dark:text-white">
+          {t("productDetails.unit")}
+        </h3>
+
+        <p className="text-start text-sm text-gray-600 sm:text-base dark:text-gray-300">
+          {data.unit || "-"}
+        </p>
+      </div>
+
+      {data?.more_details &&
+        Object.keys(data.more_details).map((element) => (
+          <div key={element}>
+            <h3 className="mb-1 break-words text-start font-semibold text-gray-800 dark:text-white">
+              {element}
+            </h3>
+
+            <p className="break-words text-start text-sm leading-7 text-gray-600 sm:text-base dark:text-gray-300">
+              {data.more_details[element]}
+            </p>
+          </div>
+        ))}
+    </div>
+  );
+
+  const features = [
+    {
+      image: image1,
+      icon: FiTruck,
+      title: t("productDetails.fastDelivery"),
+      description: t("productDetails.fastDeliveryDescription"),
+    },
+    {
+      image: image2,
+      icon: FiAward,
+      title: t("productDetails.bestPrices"),
+      description: t("productDetails.bestPricesDescription"),
+    },
+    {
+      image: image3,
+      icon: FiGrid,
+      title: t("productDetails.wideAssortment"),
+      description: t("productDetails.wideAssortmentDescription"),
+    },
+  ];
 
   return (
     <section
+      dir={isArabic ? "rtl" : "ltr"}
       className="
-        w-full
-        max-w-full
+        container mx-auto
+        w-full max-w-full
         overflow-x-hidden
-        container
-        mx-auto
-        px-2
-        min-[300px]:px-3
-        sm:px-4
-        py-2
-        sm:py-4
-        grid
-        grid-cols-1
-        lg:grid-cols-2
-        gap-4
-        lg:gap-6
+        px-3 py-5
+        sm:px-5 sm:py-7
+        lg:px-6
       "
     >
-      {/* ================= LEFT SIDE ================= */}
-      <div className="w-full min-w-0 max-w-full">
-        {/* Main Image */}
+      {loading ? (
+        <div className="grid grid-cols-1 animate-pulse gap-6 lg:grid-cols-2 lg:gap-10">
+          <div className="h-72 rounded-2xl bg-gray-200 sm:h-96 lg:h-[550px] dark:bg-neutral-800" />
+
+          <div className="space-y-5 py-4">
+            <div className="h-6 w-32 rounded-lg bg-gray-200 dark:bg-neutral-800" />
+            <div className="h-10 w-3/4 rounded-lg bg-gray-200 dark:bg-neutral-800" />
+            <div className="h-6 w-1/3 rounded-lg bg-gray-200 dark:bg-neutral-800" />
+            <div className="h-20 rounded-xl bg-gray-200 dark:bg-neutral-800" />
+            <div className="h-12 w-40 rounded-xl bg-gray-200 dark:bg-neutral-800" />
+          </div>
+        </div>
+      ) : (
         <div
           className="
-            bg-white
-            rounded
-            w-full
-            max-w-full
-            min-w-0
-            h-56
-            min-[300px]:h-64
-            sm:h-72
-            lg:min-h-[65vh]
-            lg:max-h-[65vh]
-            lg:h-full
-            overflow-hidden
+            grid grid-cols-1
+            items-start
+            gap-6
+            lg:grid-cols-2 lg:gap-10
           "
         >
-          {data.image?.length > 0 && (
-            <img
-              src={data.image[image]}
-              alt={data.name || "product"}
-              className="h-full w-full max-w-full object-scale-down"
-            />
-          )}
-        </div>
-
-        {/* Dots */}
-        <div
-          className="
-            flex
-            items-center
-            justify-center
-            flex-wrap
-            gap-2
-            min-[300px]:gap-3
-            my-2
-          "
-        >
-          {data.image?.map((img, index) => (
-            <button
-              type="button"
-              key={img + index + "point"}
-              onClick={() => setImage(index)}
-              aria-label={`Show image ${index + 1}`}
-              className={`
-                bg-slate-100
-                w-3
-                h-3
-                sm:w-5
-                sm:h-5
-                rounded-full
-                shrink-0
-                ${index === image ? "bg-slate-300" : ""}
-              `}
-            />
-          ))}
-        </div>
-
-        {/* Thumbnail Slider */}
-        {/* <div className="relative w-full min-w-0 max-w-full">
-          <div
-            ref={imageContainer}
-            className="
-              flex
-              gap-2
-              sm:gap-4
-              items-center
-              w-full
-              max-w-full
-              min-w-0
-              overflow-x-auto
-              overflow-y-hidden
-              scrollbar-none
-              px-1
-              py-1
-              scroll-smooth
-            "
-          >
-            {data.image?.map((img, index) => (
-              <button
-                type="button"
-                onClick={() => setImage(index)}
-                className="
-                  w-16
-                  h-16
-                  min-w-16
-                  min-h-16
-                  sm:w-20
-                  sm:h-20
-                  sm:min-w-20
-                  sm:min-h-20
-                  shrink-0
-                  cursor-pointer
-                  shadow-md
-                  bg-slate-50
-                  rounded
-                  overflow-hidden
-                "
-                key={img + index}
-              >
+          {/* ================= LEFT SIDE ================= */}
+          <div className="w-full min-w-0">
+            {/* Main Product Image */}
+            <div
+              className="
+                relative
+                flex w-full
+                h-72 items-center justify-center
+                overflow-hidden
+                rounded-2xl
+                border border-gray-200
+                bg-white p-4
+                shadow-sm
+                sm:h-96
+                lg:h-[550px]
+                dark:border-gray-700
+                dark:bg-neutral-800
+              "
+            >
+              {data.image?.length > 0 ? (
                 <img
-                  src={img}
-                  alt={`product thumbnail ${index + 1}`}
-                  className="h-full w-full object-scale-down"
+                  src={data.image[image] || data.image[0]}
+                  alt={data.name || t("productDetails.product")}
+                  className="
+                    h-full w-full
+                    object-contain
+                    transition-transform duration-500
+                  "
                 />
-              </button>
-            ))}
-          </div>
+              ) : (
+                <div className="text-sm text-gray-400">
+                  {t("productDetails.noImage")}
+                </div>
+              )}
 
-          {/* Desktop arrows */}
-        <div
-          className="
-              hidden
-              lg:flex
-              absolute
-              inset-y-0
-              left-0
-              right-0
-              items-center
-              justify-between
-              pointer-events-none
-            "
-        >
-          <button
-            type="button"
-            onClick={handleScrollLeft}
-            className="
-                pointer-events-auto
-                bg-white
-                p-2
-                rounded-full
-                shadow-lg
-                cursor-pointer
-              "
-          >
-            <FaAngleLeft />
-          </button>
-
-          <button
-            type="button"
-            onClick={handleScrollRight}
-            className="
-                pointer-events-auto
-                bg-white
-                p-2
-                rounded-full
-                shadow-lg
-                cursor-pointer
-              "
-          >
-            <FaAngleRight />
-          </button>
-        </div>
-        {/* </div>  */}
-
-        {/* Thumbnail Slider */}
-        <div className="relative w-full min-w-0 max-w-full">
-          <div
-            ref={imageContainer}
-            className="
-      w-full
-      min-w-0
-      max-w-full
-      overflow-x-auto
-      overflow-y-hidden
-      scrollbar-none
-      scroll-smooth
-      py-1
-    "
-          >
-            <div
-              className="
-        flex
-        w-max
-        min-w-full
-        items-center
-        justify-center
-        gap-2
-        sm:gap-4
-        px-1
-      "
-            >
-              {data.image?.map((img, index) => (
-                <button
-                  type="button"
-                  onClick={() => setImage(index)}
-                  className="
-            w-16
-            h-16
-            min-w-16
-            min-h-16
-            sm:w-20
-            sm:h-20
-            sm:min-w-20
-            sm:min-h-20
-            shrink-0
-            cursor-pointer
-            shadow-md
-            bg-slate-50
-            rounded
-            overflow-hidden
-            border
-            border-transparent
-            hover:border-green-400
-            transition-colors
-          "
-                  key={img + index}
+              {data.discount > 0 && (
+                <div
+                  className={`
+                    absolute top-4
+                    flex items-center gap-1.5
+                    rounded-full
+                    bg-red-500
+                    px-3 py-1.5
+                    text-xs font-bold
+                    text-white
+                    shadow-md
+                    ${isArabic ? "right-4" : "left-4"}
+                  `}
                 >
-                  <img
-                    src={img}
-                    alt={`product thumbnail ${index + 1}`}
-                    className="h-full w-full object-scale-down"
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
+                  <FiTag size={13} />
+                  {data.discount}% {t("productDetails.off")}
+                </div>
+              )}
 
-          {/* Desktop arrows */}
-          <div
-            className="
-      hidden
-      lg:flex
-      absolute
-      inset-y-0
-      left-0
-      right-0
-      items-center
-      justify-between
-      pointer-events-none
-    "
-          >
-            <button
-              type="button"
-              onClick={handleScrollLeft}
-              className="
-        pointer-events-auto
-        bg-white
-        p-2
-        rounded-full
-        shadow-lg
-        cursor-pointer
-      "
-            >
-              <FaAngleLeft />
-            </button>
-
-            <button
-              type="button"
-              onClick={handleScrollRight}
-              className="
-        pointer-events-auto
-        bg-white
-        p-2
-        rounded-full
-        shadow-lg
-        cursor-pointer
-      "
-            >
-              <FaAngleRight />
-            </button>
-          </div>
-        </div>
-
-        {/* Desktop Details */}
-        <div className="dark:text-cyan-200 my-4 hidden lg:grid gap-3 min-w-0">
-          <div className="min-w-0">
-            <p className="font-semibold">Description</p>
-            <p className="text-base break-words whitespace-normal">
-              {data.description}
-            </p>
-          </div>
-
-          <div className="min-w-0">
-            <p className="font-semibold">Unit</p>
-            <p className="text-base break-words">{data.unit}</p>
-          </div>
-
-          {data?.more_details &&
-            Object.keys(data.more_details).map((element, index) => (
-              <div key={element + "more_details" + index} className="min-w-0">
-                <p className="font-semibold break-words">{element}</p>
-
-                <p className="text-base break-words whitespace-normal">
-                  {data.more_details[element]}
-                </p>
-              </div>
-            ))}
-        </div>
-      </div>
-
-      {/* ================= RIGHT SIDE ================= */}
-      <div
-        className="
-          w-full
-          min-w-0
-          max-w-full
-          px-1
-          min-[300px]:px-2
-          sm:p-4
-          lg:pl-7
-          text-sm
-          min-[300px]:text-base
-          lg:text-lg
-          flex
-          justify-center
-          items-center
-          flex-col
-          overflow-hidden
-        "
-      >
-        {/* Date */}
-        <p
-          className="
-            bg-green-300
-            w-fit
-            max-w-full
-            px-2
-            py-1
-            sm:py-2
-            rounded-full
-            dark:bg-sky-400
-            text-center
-            break-words
-          "
-        >
-          {formatProductDate(data.createdAt)}
-        </p>
-
-        {/* Product name */}
-        <h2
-          className="
-            w-full
-            min-w-0
-            text-center
-            text-lg
-            sm:text-xl
-            lg:text-3xl
-            font-semibold
-            dark:text-white
-            break-words
-            whitespace-normal
-            overflow-wrap-anywhere
-            my-1
-          "
-        >
-          {data.name}
-        </h2>
-
-        <p className="w-full text-center dark:text-white break-words">
-          {data.unit}
-        </p>
-
-        <div className="w-full my-2">
-          <Divider />
-        </div>
-
-        {/* Price */}
-        <div className="w-full min-w-0">
-          <p className="dark:text-blue-400 mb-1">Price</p>
-
-          <div
-            className="
-              flex
-              items-start
-              flex-wrap
-              gap-2
-              sm:gap-4
-              w-full
-              min-w-0
-            "
-          >
-            {/* Current price */}
-            <div
-              className="
-                border
-                border-green-500
-                dark:border-sky-300
-                px-2
-                min-[300px]:px-3
-                sm:px-4
-                py-2
-                bg-green-200
-                dark:bg-black/40
-                rounded
-                max-w-full
-                min-w-0
-              "
-            >
-              <p
-                className="
-                  font-semibold
-                  text-base
-                  sm:text-lg
-                  lg:text-xl
-                  dark:text-white
-                  break-words
-                "
-              >
-                {DisplayPriceInRupees(
-                  pricewithDiscount(data.price, data.discount),
-                )}
-              </p>
+              {data.stock === 0 && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
+                  <span className="rounded-full bg-white px-5 py-2 text-sm font-bold text-red-600 shadow-lg">
+                    {t("productDetails.outOfStock")}
+                  </span>
+                </div>
+              )}
             </div>
 
-            {/* Old price */}
-            {data.discount && (
-              <p
-                className="
-                  line-through
-                  dark:text-white/60
-                  break-words
-                  max-w-full
-                  pt-2
-                "
-              >
-                {DisplayPriceInRupees(data.price)}
-              </p>
-            )}
-
-            {/* Discount */}
-            {data.discount && (
-              <p
-                className="
-                  font-bold
-                  text-green-600
-                  dark:text-sky-300
-                  lg:text-2xl
-                  break-words
-                  pt-2
-                "
-              >
-                {data.discount}%
-                <span
+            {/* Thumbnail Slider */}
+            {data.image?.length > 1 && (
+              <div className="relative mt-4 w-full min-w-0">
+                <div
+                  ref={imageContainer}
                   className="
-                    text-xs
-                    sm:text-base
-                    text-neutral-500
-                    dark:text-gray-500
-                    ml-1
+                    flex w-full
+                    items-center gap-3
+                    overflow-x-auto
+                    overflow-y-hidden
+                    scroll-smooth
+                    scrollbar-none
+                    px-1 py-2
                   "
                 >
-                  Discount
-                </span>
-              </p>
+                  {data.image.map((img, index) => (
+                    <button
+                      type="button"
+                      onClick={() => setImage(index)}
+                      key={img + index}
+                      aria-label={t("productDetails.showImage", {
+                        number: index + 1,
+                      })}
+                      aria-pressed={image === index}
+                      className={`
+                        relative
+                        h-16 w-16
+                        flex-shrink-0
+                        overflow-hidden
+                        rounded-xl
+                        border-2
+                        bg-white p-1
+                        transition-all duration-200
+                        sm:h-20 sm:w-20
+                        dark:bg-neutral-800
+                        ${image === index
+                          ? "border-green-500 shadow-md dark:border-green-400"
+                          : "border-gray-200 hover:border-green-300 dark:border-gray-700"
+                        }
+                      `}
+                    >
+                      <img
+                        src={img}
+                        alt={t("productDetails.thumbnail", {
+                          number: index + 1,
+                        })}
+                        className="h-full w-full object-contain"
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                {/* Slider Arrows */}
+                <div className="pointer-events-none absolute inset-y-0 left-0 right-0 hidden items-center justify-between lg:flex">
+                  <button
+                    type="button"
+                    onClick={handleScrollLeft}
+                    aria-label={t("productDetails.scrollLeft")}
+                    className="
+                      pointer-events-auto
+                      flex h-9 w-9 items-center justify-center
+                      rounded-full
+                      bg-white
+                      text-gray-700
+                      shadow-lg
+                      transition-colors
+                      hover:bg-green-500
+                      hover:text-white
+                      dark:bg-neutral-700
+                      dark:text-white
+                    "
+                  >
+                    <FaAngleLeft />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleScrollRight}
+                    aria-label={t("productDetails.scrollRight")}
+                    className="
+                      pointer-events-auto
+                      flex h-9 w-9 items-center justify-center
+                      rounded-full
+                      bg-white
+                      text-gray-700
+                      shadow-lg
+                      transition-colors
+                      hover:bg-green-500
+                      hover:text-white
+                      dark:bg-neutral-700
+                      dark:text-white
+                    "
+                  >
+                    <FaAngleRight />
+                  </button>
+                </div>
+              </div>
             )}
+
+            {/* Desktop Additional Details */}
+            <div className="mt-8 hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm lg:block dark:border-gray-700 dark:bg-neutral-800">
+              <h2 className="mb-5 border-b border-gray-100 pb-3 text-start text-lg font-bold text-gray-800 dark:border-gray-700 dark:text-white">
+                {t("productDetails.productInformation")}
+              </h2>
+
+              <ProductAdditionalDetails />
+            </div>
           </div>
-        </div>
 
-        {/* Add to cart */}
-        {data.stock === 0 ? (
-          <p className="text-lg text-red-500 my-2 text-center">Out Of stock</p>
-        ) : (
-          <div className="my-4 max-w-full">
-            <AddToCartButton data={data} />
-          </div>
-        )}
-
-        {/* Why Marmar */}
-        <h2 className="font-semibold dark:text-white/70 text-center break-words">
-          Why shop from Marmar?
-        </h2>
-
-        <div className="w-full min-w-0">
-          {/* Feature 1 */}
-          <div
-            className="
-              flex
-              items-center
-              gap-2
-              sm:gap-4
-              my-3
-              sm:my-4
-              min-w-0
-              w-full
-            "
-          >
-            <img
-              src={image1}
-              alt="superfast delivery"
+          {/* ================= RIGHT SIDE ================= */}
+          <div className="flex w-full min-w-0 flex-col gap-5">
+            {/* Product Information Card */}
+            <div
               className="
-                h-14
-                w-14
-                sm:h-20
-                sm:w-20
-                shrink-0
-                object-contain
+                w-full min-w-0
+                rounded-2xl
+                border border-gray-200
+                bg-white
+                p-4 shadow-sm
+                sm:p-6
+                dark:border-gray-700
+                dark:bg-neutral-800
               "
-            />
-
-            <div className="dark:text-white/60 min-w-0 flex-1">
-              <div className="font-semibold break-words">
-                Superfast Delivery
+            >
+              {/* Product Date */}
+              <div className="mb-4">
+                <span
+                  className="
+                    inline-flex items-center gap-2
+                    rounded-lg
+                    bg-green-50
+                    px-3 py-2
+                    text-xs font-medium
+                    text-green-700
+                    sm:text-sm
+                    dark:bg-blue-500/10
+                    dark:text-blue-400
+                  "
+                >
+                  <FiCalendar size={14} />
+                  {formatProductDate(data.createdAt)}
+                </span>
               </div>
 
-              <p className="break-words whitespace-normal">
-                Get your order delivered to your doorstep at the earliest from
-                dark stores near you.
-              </p>
-            </div>
-          </div>
-
-          {/* Feature 2 */}
-          <div
-            className="
-              flex
-              items-center
-              gap-2
-              sm:gap-4
-              my-3
-              sm:my-4
-              min-w-0
-              w-full
-            "
-          >
-            <img
-              src={image2}
-              alt="Best prices offers"
-              className="
-                h-14
-                w-14
-                sm:h-20
-                sm:w-20
-                shrink-0
-                object-contain
-              "
-            />
-
-            <div className="dark:text-white/60 min-w-0 flex-1">
-              <div className="font-semibold break-words">
-                Best Prices & Offers
-              </div>
-
-              <p className="break-words whitespace-normal">
-                Best price destination with offers directly from the
-                manufacturers.
-              </p>
-            </div>
-          </div>
-
-          {/* Feature 3 */}
-          <div
-            className="
-              flex
-              items-center
-              gap-2
-              sm:gap-4
-              my-3
-              sm:my-4
-              min-w-0
-              w-full
-            "
-          >
-            <img
-              src={image3}
-              alt="Wide Assortment"
-              className="
-                h-14
-                w-14
-                sm:h-20
-                sm:w-20
-                shrink-0
-                object-contain
-              "
-            />
-
-            <div className="dark:text-white/60 min-w-0 flex-1">
-              <div className="font-semibold break-words">Wide Assortment</div>
-
-              <p className="break-words whitespace-normal">
-                Choose from 5000+ products across food, personal care, household
-                & other categories.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Details */}
-        <div className="w-full min-w-0 dark:text-cyan-200 my-4 grid gap-3 lg:hidden">
-          <div className="min-w-0">
-            <p className="font-semibold">Description</p>
-
-            <p className="text-sm sm:text-base break-words whitespace-normal">
-              {data.description}
-            </p>
-          </div>
-
-          <div className="min-w-0">
-            <p className="font-semibold">Unit</p>
-
-            <p className="text-sm sm:text-base break-words">{data.unit}</p>
-          </div>
-
-          {data?.more_details &&
-            Object.keys(data.more_details).map((element, index) => (
-              <div
-                key={element + "mobile_more_details" + index}
-                className="min-w-0"
+              {/* Product Name */}
+              <h1
+                className="
+                  break-words
+                  text-start
+                  text-xl font-bold
+                  leading-relaxed
+                  text-gray-900
+                  sm:text-2xl
+                  lg:text-3xl
+                  dark:text-white
+                "
               >
-                <p className="font-semibold break-words">{element}</p>
+                {data.name}
+              </h1>
 
-                <p className="text-sm sm:text-base break-words whitespace-normal">
-                  {data.more_details[element]}
-                </p>
+              {/* Unit */}
+              <p className="mt-2 text-start text-sm text-gray-500 sm:text-base dark:text-gray-400">
+                {data.unit}
+              </p>
+
+              <div className="my-5">
+                <Divider />
               </div>
-            ))}
+
+              {/* Price */}
+              <div className="w-full">
+                <p className="mb-3 text-start text-sm font-semibold text-gray-500 dark:text-gray-400">
+                  {t("productDetails.price")}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <div
+                    className="
+                      rounded-xl
+                      border border-green-200
+                      bg-green-50
+                      px-4 py-3
+                      dark:border-blue-500/30
+                      dark:bg-blue-500/10
+                    "
+                  >
+                    <p className="text-xl font-bold text-green-700 sm:text-2xl dark:text-blue-400">
+                      {DisplayPriceInRupees(
+                        pricewithDiscount(data.price, data.discount)
+                      )}
+                    </p>
+                  </div>
+
+                  {data.discount > 0 && (
+                    <>
+                      <p className="text-sm text-gray-400 line-through sm:text-base">
+                        {DisplayPriceInRupees(data.price)}
+                      </p>
+
+                      <span className="rounded-lg bg-red-50 px-3 py-2 text-sm font-bold text-red-500 dark:bg-red-500/10 dark:text-red-400">
+                        {t("productDetails.save")} {data.discount}%
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Add To Cart */}
+              <div className="mt-6">
+                {data.stock === 0 ? (
+                  <p className="rounded-xl bg-red-50 px-4 py-3 text-center font-semibold text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                    {t("productDetails.unavailable")}
+                  </p>
+                ) : (
+                  <AddToCartButton data={data} />
+                )}
+              </div>
+            </div>
+
+            {/* Why Shop From NOURY */}
+            <div
+              className="
+                rounded-2xl
+                border border-gray-200
+                bg-white
+                p-4 shadow-sm
+                sm:p-6
+                dark:border-gray-700
+                dark:bg-neutral-800
+              "
+            >
+              <h2 className="mb-5 text-start text-lg font-bold text-gray-800 dark:text-white">
+                {t("productDetails.whyNoury")}
+              </h2>
+
+              <div className="grid gap-5">
+                {features.map((feature, index) => {
+                  const FeatureIcon = feature.icon;
+
+                  return (
+                    <div
+                      key={index}
+                      className="flex min-w-0 items-center gap-4"
+                    >
+                      <div
+                        className="
+                          flex h-16 w-16 flex-shrink-0
+                          items-center justify-center
+                          rounded-xl
+                          bg-green-50 p-2
+                          sm:h-20 sm:w-20
+                          dark:bg-neutral-700
+                        "
+                      >
+                        <img
+                          src={feature.image}
+                          alt={feature.title}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <h3 className="flex items-center gap-2 text-start text-sm font-semibold text-gray-800 sm:text-base dark:text-white">
+                          <FeatureIcon className="shrink-0 text-green-600 dark:text-green-400" />
+                          {feature.title}
+                        </h3>
+
+                        <p className="mt-1 text-start text-xs leading-6 text-gray-500 sm:text-sm dark:text-gray-400">
+                          {feature.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Mobile Additional Details */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 lg:hidden dark:border-gray-700 dark:bg-neutral-800">
+              <h2 className="mb-5 border-b border-gray-100 pb-3 text-start text-lg font-bold text-gray-800 dark:border-gray-700 dark:text-white">
+                {t("productDetails.productInformation")}
+              </h2>
+
+              <ProductAdditionalDetails />
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 };

@@ -26,6 +26,8 @@ import CartMobilee from "../pages/CartMobilee";
 import CheakoutPage from "../pages/CheakoutPage";
 import Success from "../pages/Success";
 import Cancel from "../pages/Cancel";
+import WebsiteStatistics from "../pages/WebsiteStatistics";
+
 
 const router = createBrowserRouter([
   {
@@ -121,6 +123,16 @@ const router = createBrowserRouter([
               </Adminpermission>
             ),
           },
+
+          {
+            path: "statistics",
+            element: (
+              <Adminpermission>
+                <WebsiteStatistics />
+              </Adminpermission>
+            ),
+          },
+
         ],
       },
       {

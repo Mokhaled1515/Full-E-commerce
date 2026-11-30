@@ -1,10 +1,15 @@
+
 import React, { useEffect, useState } from "react";
-import { IoEyeOffSharp } from "react-icons/io5";
-import { IoEye } from "react-icons/io5";
+import { IoEyeOffSharp, IoEye } from "react-icons/io5";
+import {
+  FiLogIn,
+  FiMail,
+  FiLock,
+} from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import Axios from "../utils/Axios";
-import SummaryApi from "../components/Common/SummerCommon"
-import AxiosToastError from "../utils/AxiosToatsError.js";
+import SummaryApi from "../components/Common/SummerCommon";
 import { Link, useNavigate } from "react-router-dom";
 import Aos from "aos";
 import "aos/dist/aos.css";
@@ -12,142 +17,263 @@ import fetchUserDetails from "../utils/fetchUserDetails.js";
 import { useDispatch } from "react-redux";
 import { setUserDeatils } from "../store/UserSlice";
 
-
 const Login = () => {
-  useEffect(()=>{
-    Aos.init()
-  },[])
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith("ar");
+
+  useEffect(() => {
+    Aos.init({
+      duration: 600,
+      once: true,
+      offset: 30,
+    });
+  }, []);
+
   const [data, setData] = useState({
     email: "",
     password: "",
   });
-  const [showpassword, setshowpassword] = useState(false);
-const navigate = useNavigate()
-const dispatch = useDispatch()
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setData((preve) => {
-      return {
-        ...preve,
-        [name]: value,
-      };
-    });
+
+    setData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
-  const validValue = Object.values(data).every(el => el)
 
-const habdleSubmit = async (e)=>{
-e.preventDefault();
+  const validValue = Object.values(data).every((el) =>
+    el.trim()
+  );
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
+    if (!validValue || loading) return;
 
-try{
-  const response = await Axios({
-    ...SummaryApi.login,
-    data: data
-  })
-  
-if(response.data.error){
-// toast.error(response.data.message)
-toast.error("d")
-}
+    try {
+      setLoading(true);
 
+      const response = await Axios({
+        ...SummaryApi.login,
+        data: data,
+      });
 
- 
-if(response.data.success){
-toast.success(response.data.message);
+      if (response.data.success) {
+        toast.success(
+          response.data.message || t("login.loginSuccess")
+        );
 
-localStorage.setItem('accesstoken', response.data.data.accesstoken)
-localStorage.setItem('refreshToken', response.data.refreshToken)
+        localStorage.setItem(
+          "accesstoken",
+          response.data.data.accesstoken
+        );
 
-// refreshToken elmafrod gded
+        localStorage.setItem(
+          "refreshToken",
+          response.data.data.refreshToken
+        );
 
-// refreshTooken  refreshTooken qdeem
+        const userDetails = await fetchUserDetails();
 
-const userDetails = await fetchUserDetails()
+        dispatch(setUserDeatils(userDetails.data));
 
-dispatch(setUserDeatils(userDetails.data))
-setData({
-  email: "",
-  password: "",
-})
-navigate("/")
-}
-}
+        setData({
+          email: "",
+          password: "",
+        });
 
-catch(error){
-  AxiosToastError(error)
-}
+        navigate("/");
+      } else if (response.data.error) {
+        toast.error(
+          response.data.message || t("login.loginFailed")
+        );
+      }
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+          t("login.somethingWentWrong")
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  return (
+    <section
+      dir={isArabic ? "rtl" : "ltr"}
+      className="flex min-h-[calc(100vh-80px)] w-full items-center justify-center bg-slate-50 px-4 py-8 dark:bg-slate-950 sm:px-6 lg:py-12"
+      data-aos="zoom-in"
+      data-aos-duration="600"
+    >
+      <div className="mx-auto w-full max-w-[460px]">
 
-}
+        {/* LOGIN CARD */}
+        <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white px-5 py-7 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 sm:px-8 sm:py-9">
 
+          {/* DECORATIVE BACKGROUND */}
+          <div className="pointer-events-none absolute -right-24 -top-24 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl" />
 
+          {/* HEADING */}
+          <div className="relative mb-8 text-center">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-cyan-500/10 dark:text-cyan-400">
+              <FiLogIn size={28} />
+            </div>
 
+            <h1 className="text-2xl font-bold tracking-wide text-slate-900 dark:text-white sm:text-3xl">
+              {t("login.title")}
+            </h1>
 
-return (
-    <section className=" w-full container mx-auto px-2 flex justify-center items-center" data-aos="fade-up" data-aos-duration="500" data-aos-delay="100">
-      <div className="bg-white my-4 w-full max-w-lg mx-auto rounded p-7 dark:bg-black">
-        {/* <p className="text-center p-1 text-green-500 text-2xl font-bold">Login</p> */}
-        <form action="" className="grid gap-4 py-4 w-full" onSubmit={habdleSubmit}>
-          
-          <div className="grid gap-1">
-            <label htmlFor="email" className="dark:text-white">Email :</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              className="bg-blue-50 p-2 dark:bg-gray-500 w-full dark:text-white border rounded outline-none focus:border-amber-300"
-              value={data.email}
-              onChange={handleChange}
-              placeholder="Enter your Email"
-            />
+            <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+              {t("login.description")}{" "}
+              <span className="font-bold text-emerald-600 dark:text-cyan-400">
+                NOURY
+              </span>
+            </p>
+
+            <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-emerald-600 dark:bg-blue-400" />
           </div>
-          <div className="grid gap-1">
-            <label htmlFor="password" className="dark:text-white">Password :</label>
-            <div
-              className="bg-blue-50 dark:bg-gray-500 dark:text-white p-2 flex justify-between 
-              items-center border rounded focus-within:border-red-400"
-            >
-              <input
-                type={showpassword ? "text" : "password"}
-                id="password"
-                autoFocus
-                name="password"
-                className="w-full outline-0"
-                value={data.password}
-                onChange={handleChange}
-                placeholder="Enter your Password"
-              />
-              <div
-                onClick={() => setshowpassword((preve) => !preve)}
-                className="cursor-pointer"
+
+          {/* FORM */}
+          <form
+            className="relative grid gap-5"
+            onSubmit={handleSubmit}
+          >
+            {/* EMAIL */}
+            <div className="grid gap-2">
+              <label
+                htmlFor="email"
+                className="text-sm font-semibold text-slate-700 dark:text-slate-200"
               >
-                {
-                showpassword ? (
-                  <IoEye />
-                ) : (
-                  <IoEyeOffSharp />
-                )
-                
-              } 
+                {t("login.email")}
+              </label>
+
+              <div className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 transition-all duration-200 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-600/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-emerald-500 dark:focus-within:bg-slate-800">
+                <FiMail
+                  size={18}
+                  className="shrink-0 text-slate-400"
+                />
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoFocus
+                  autoComplete="email"
+                  required
+                  value={data.email}
+                  onChange={handleChange}
+                  placeholder={t("login.emailPlaceholder")}
+                  className="h-full w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-slate-500"
+                />
               </div>
             </div>
-            <Link to={"/forgot-password"} className="block ml-auto dark:text-yellow-400 hover:text-orange-400 text-lg">Forgot Password ?</Link>
-          </div>
-         
-          <button 
-          className={` ${validValue ? "bg-green-800 hover:bg-green-700 dark:bg-green-600" : "bg-gray-600 hover:bg-gray-700 duration-75 ease-in"} text-white py-2 rounded
-            my-3 tracking-wide font-semibold cursor-pointer`}
-            disabled={!validValue}
+
+            {/* PASSWORD */}
+            <div className="grid gap-2">
+              <label
+                htmlFor="password"
+                className="text-sm font-semibold text-slate-700 dark:text-slate-200"
+              >
+                {t("login.password")}
+              </label>
+
+              <div className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 transition-all duration-200 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-600/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-emerald-500 dark:focus-within:bg-slate-800">
+                <FiLock
+                  size={18}
+                  className="shrink-0 text-slate-400"
+                />
+
+                <input
+                  type={showPassword ? "text" : "password"}
+                  id="password"
+                  name="password"
+                  autoComplete="current-password"
+                  required
+                  value={data.password}
+                  onChange={handleChange}
+                  placeholder={t("login.passwordPlaceholder")}
+                  className="h-full w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-slate-500"
+                />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShowPassword((prev) => !prev)
+                  }
+                  className="shrink-0 cursor-pointer text-slate-400 transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+                  aria-label={
+                    showPassword
+                      ? t("login.hidePassword")
+                      : t("login.showPassword")
+                  }
+                >
+                  {showPassword ? (
+                    <IoEye size={20} />
+                  ) : (
+                    <IoEyeOffSharp size={20} />
+                  )}
+                </button>
+              </div>
+
+              {/* FORGOT PASSWORD */}
+              <Link
+                to="/forgot-password"
+                className="mt-1 w-fit text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-600 dark:text-cyan-400 dark:hover:text-cyan-600"
+              >
+                {t("login.forgotPassword")}
+              </Link>
+            </div>
+
+            {/* LOGIN BUTTON */}
+            <button
+              type="submit"
+              disabled={!validValue || loading}
+              className={`mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl font-bold tracking-wide text-white transition-all duration-300 ${
+                validValue && !loading
+                  ? "cursor-pointer bg-emerald-700 shadow-lg shadow-emerald-700/15 dark:shadow-cyan-700/15 hover:bg-emerald-600 active:scale-[0.98] dark:bg-blue-600 dark:hover:bg-blue-700"
+                  : "cursor-not-allowed bg-slate-400 opacity-70 dark:bg-slate-700"
+              }`}
             >
-            Login
-          </button>
-        </form>
-        <p className="dark:text-white">
-          Don't have account? <Link to={"/register"}
-          className="font-semibold text-green-700 hover:text-green-900"
-          >Register</Link>
+              {loading ? (
+                <>
+                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  {t("login.loggingIn")}
+                </>
+              ) : (
+                <>
+                  <FiLogIn size={18} />
+                  {t("login.submit")}
+                </>
+              )}
+            </button>
+          </form>
+
+          {/* REGISTER LINK */}
+          <div className="relative mt-7 border-t border-slate-100 pt-6 text-center dark:border-slate-800">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              {t("login.noAccount")}{" "}
+              <Link
+                to="/register"
+                className="font-bold text-emerald-700 transition-colors hover:text-emerald-600 dark:text-blue-400 dark:hover:text-blue-500"
+              >
+                {t("login.createAccount")}
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        {/* FOOTER */}
+        <p className="mt-5 text-center text-xs text-slate-400 dark:text-slate-500">
+          {t("login.footer")}
         </p>
       </div>
     </section>
@@ -155,3 +281,4 @@ return (
 };
 
 export default Login;
+

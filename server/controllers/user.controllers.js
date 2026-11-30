@@ -44,7 +44,7 @@ export async function registerUserController(req, res) {
 
     const verifyEmail = await sendEmail({
       sendTo: email,
-      subject: "Verify email from Marmar",
+      subject: "Verify email from NOURY",
       html: verifyEmailTamplatee({
         name,
         url: VerifyEmailUrl,
@@ -108,7 +108,8 @@ export async function loginController(req, res) {
       });
     }
     const user = await UserModel.findOne({ email });
-    if (!user) {
+
+    if (!user || !user.password) {
       return res.status(400).json({
         message: "User not register",
         error: true,
@@ -122,6 +123,11 @@ export async function loginController(req, res) {
         success: false,
       });
     }
+    console.log("Login Debug:", {
+      email: user.email,
+      hasPassword: !!user.password,
+      passwordType: typeof user.password,
+    });
     const cheakPassword = await bcryptjs.compare(password, user.password);
     if (!cheakPassword) {
       return res.status(400).json({
@@ -135,22 +141,17 @@ export async function loginController(req, res) {
     const refreshToken = await newgenerateRefresh(user._id)
 
     const updateUser = await UserModel.findByIdAndUpdate(user?._id, {
-      last_login_date : new Date()
+      last_login_date: new Date()
     })
-    
+
     const cookieOptionn = {
       httpOnly: true,
       secure: true,
       sameSite: "None"
-      
+
     };
-    res.cookie('accesstoken',accesstoken,cookieOptionn)
-    res.cookie('refreshTooken',refreshToken,cookieOptionn)
-  
-    // refreshTooken
-
-    // refreshTooken asasy
-
+    res.cookie('accesstoken', accesstoken, cookieOptionn)
+    res.cookie('refreshTooken', refreshToken, cookieOptionn)
 
     return res.json({
       message: "Login Succeffully",
@@ -171,34 +172,33 @@ export async function loginController(req, res) {
 }
 
 export async function logOutControllers(req, res) {
- 
+
   try {
     const userid = req.userId
     const cookiesOptionn = {
-      httpOnly : true,
-      secure : true,
-      sameSite : "None"
+      httpOnly: true,
+      secure: true,
+      sameSite: "None"
     }
-    // res.clearCookie("accesstoken", { httpOnly: true, secure: true });
-    // res.clearCookie("refreshTooken", { httpOnly: true, secure: true });
- res.clearCookie("accesstoken",cookiesOptionn);
- res.clearCookie("refreshTooken",cookiesOptionn)
-    const removeRefreshToken = await UserModel.findByIdAndUpdate(userid,{
-      refresh_token : ""
-  })
+    
+    res.clearCookie("accesstoken", cookiesOptionn);
+    res.clearCookie("refreshTooken", cookiesOptionn)
+    const removeRefreshToken = await UserModel.findByIdAndUpdate(userid, {
+      refresh_token: ""
+    })
 
 
     return res.status(200).json({
-        message: "Logout successfully",
-        success: true,
-        error: false
+      message: "Logout successfully",
+      success: true,
+      error: false
     });
-} catch (error) {
+  } catch (error) {
     return res.status(500).json({
-        message: error.message || "Something went wrong",
-        success: false,
-    });
-    }
+      message: error.message || "Something went wrong",
+      success: false,
+    });
+  }
 
 }
 
@@ -209,7 +209,7 @@ export async function uploadAvatar(req, res) {
     const image = req.file;
     const upload = await uploadImageCloudinary(image);
 
-    
+
     const updateUser = await UserModel.findByIdAndUpdate(userId, {
       avatar: upload.url
     });
@@ -230,8 +230,8 @@ export async function uploadAvatar(req, res) {
       success: false,
     });
   }
-  
-  
+
+
 
 }
 
@@ -294,7 +294,7 @@ export async function forgotPasswordController(req, res) {
 
     await sendEmail({
       sendTo: email,
-      subject: "Forgot password from Marmar",
+      subject: "Forgot password from NOURY",
       html: forgotPasswordAndTemplate({
         name: user.name,
         otp: otp,
@@ -348,10 +348,10 @@ export async function verifyForgotPasswordOtp(req, res) {
         success: false,
       });
     }
-   const updateUser = await UserModel.findByIdAndUpdate(user?._id,{
-    forgot_password_opt : "",
-    forgot_password_expiry : ""
-   } ) 
+    const updateUser = await UserModel.findByIdAndUpdate(user?._id, {
+      forgot_password_opt: "",
+      forgot_password_expiry: ""
+    })
     return res.json({
       message: "Verify otp successfully",
       error: false,

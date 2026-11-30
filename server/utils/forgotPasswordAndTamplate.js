@@ -10,7 +10,7 @@ const forgotPasswordAndTemplate = ({ name, otp }) => {
    </br>
    </br>
    <p>Thanks</p>
-   <p>Marmar</p>
+   <p>NOURY</p>
    </div>
    `;
 };

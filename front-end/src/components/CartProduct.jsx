@@ -1,62 +1,185 @@
-import React, { useState } from "react";
+
+
+import React from "react";
 import { Link } from "react-router-dom";
+import { FiTag, FiCalendar } from "react-icons/fi";
 import { DisplayPriceInRupees } from "../utils/DisplayPriceInRupees";
 import { validURLConvert } from "../utils/ValidUrlConverter";
 import { pricewithDiscount } from "../utils/PriceWithDiscount";
 import AddToCartButton from "./AddToCartButton";
-// import { formatTimeAgo } from "../utils/FormatTimeAgo";
 import { formatProductDate } from "../utils/FormatDate";
+import { useTranslation } from "react-i18next";
 
 const CartProduct = ({ data }) => {
-  const [loading, setLoading] = useState(false);
+  const { t, i18n } = useTranslation();
+
+  const isArabic = i18n.language?.startsWith("ar");
+
   const url = `/product/${validURLConvert(data.name)}-${data._id}`;
+
+  const discountedPrice = pricewithDiscount(
+    data.price,
+    data.discount
+  );
 
   return (
     <Link
       to={url}
-      className="border py-2 px-1 lg:p-4 gap-2 dark:bg-gray-500/30 border-gray-300 dark:border-transparent lg:min-w-56 grid lg:gap-4 min-w-auto rounded cursor-pointer bg-white"
+      dir={isArabic ? "rtl" : "ltr"}
+      className="
+        group relative
+        block h-full
+        w-[190px] min-w-[190px]
+        overflow-hidden
+        rounded-2xl
+        border border-gray-200
+        bg-white p-3
+        shadow-sm
+        transition-all duration-300
+        hover:-translate-y-1
+        hover:border-green-300
+        hover:shadow-lg
+        sm:w-[220px] sm:min-w-[220px]
+        lg:w-[260px] lg:min-w-[260px]
+        dark:border-gray-700
+        dark:bg-neutral-800
+        dark:hover:border-blue-700
+      "
     >
       {/* Product Image */}
-      <div className="min-h-20 w-full max-h-24 lg:max-h-32 rounded overflow-hidden">
+      <div
+        className="
+          relative flex h-32 w-full
+          items-center justify-center
+          overflow-hidden
+          rounded-xl
+          bg-gray-50 p-2
+          dark:bg-neutral-900/60
+          sm:h-36
+        "
+      >
         <img
-          src={data.image[0]}
+          src={data.image?.[0]}
           alt={data.name}
-          className="w-full h-full object-scale-down lg:scale-125"
+          loading="lazy"
+          className="
+            h-full w-full
+            object-contain
+            transition-transform duration-500
+            group-hover:scale-105
+          "
         />
-      </div>
 
-      {/* Delivery time and discount */}
-      <div className="flex items-center gap-1 flex-col">
-        <div className="rounded text-xs w-fit p-[1px] px-1 py-2 text-green-600 bg-green-100 dark:bg-blue-200 dark:text-blue-600">
-         {formatProductDate(data.createdAt)}
-        </div>
         {data.discount > 0 && (
-          <p className="text-green-700 dark:bg-blue-600 dark:text-teal-50 font-medium bg-green-200 px-2 py-1 w-fit text-xs rounded-full">
-            {data.discount}% discount
-          </p>
+          <span
+            className={`
+              absolute top-2
+              flex items-center gap-1
+              rounded-full
+              bg-red-500
+              px-2 py-1
+              text-[10px] font-bold
+              text-white shadow-sm
+              ${isArabic ? "right-2" : "left-2"}
+            `}
+          >
+            <FiTag size={11} />
+            {data.discount}% {t("cartProduct.off")}
+          </span>
+        )}
+
+        {data.stock === 0 && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/45 backdrop-blur-[2px]">
+            <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-red-600">
+              {t("cartProduct.outOfStock")}
+            </span>
+          </div>
         )}
       </div>
 
+      {/* Product Date */}
+      <div className="mt-3 flex min-w-0 items-center">
+        <span
+          className="
+            inline-flex max-w-full
+            items-center gap-1.5
+            rounded-lg
+            bg-green-50
+            px-2 py-1.5
+            text-[10px]
+            font-medium
+            text-green-700
+            dark:bg-blue-500/10
+            dark:text-blue-400
+          "
+        >
+          <FiCalendar size={12} className="shrink-0" />
+
+          <span className="truncate">
+            {formatProductDate(data.createdAt)}
+          </span>
+        </span>
+      </div>
+
       {/* Product Name */}
-      <div className="px-2 lg:px-0 font-medium text-ellipsis lg:text-base text-sm line-clamp-2 dark:text-blue-600">
-        {data.name}
+      <div className="mt-3 min-w-0 px-1">
+        <h3
+          className="
+            line-clamp-2
+            break-words
+            text-start
+            text-sm
+            font-semibold
+            leading-5
+            text-gray-800
+            transition-colors
+            group-hover:text-green-600
+            dark:text-gray-100
+            dark:group-hover:text-blue-400
+          "
+        >
+          {data.name}
+        </h3>
       </div>
 
       {/* Product Unit */}
-      <div className="w-fit gap-1 lg:px-0 px-2 text-sm lg:text-base dark:text-white">
-        {data.unit}
+      <div className="mt-2 min-w-0 px-1">
+        <span className="text-xs text-gray-500 dark:text-gray-400">
+          {data.unit}
+        </span>
       </div>
 
-      {/* Price and Cart Action */}
-      <div className="px-2 lg:px-0 flex justify-between items-center gap-1 lg:gap-3 text-sm lg:text-base">
-        <div className="font-semibold dark:text-neutral-100">
-          {DisplayPriceInRupees(pricewithDiscount(data.price, data.discount))}
-        </div>
-        <div>
-          {data.stock === 0 ? (
-            <p className="text-xs text-center text-red-600 dark:text-red-600">
-              Out Of Stock
+      {/* Price + Cart Action */}
+      <div
+        className="
+          mt-3 flex min-w-0 w-full
+          items-center justify-between
+          gap-2
+          border-t border-gray-100
+          pt-3
+          dark:border-gray-700
+        "
+      >
+        <div className="min-w-0 flex-1 text-start">
+          <p className="truncate text-sm font-bold text-gray-900 dark:text-white">
+            {DisplayPriceInRupees(discountedPrice)}
+          </p>
+
+          {data.discount > 0 && (
+            <p className="mt-0.5 text-[10px] text-gray-400 dark:text-gray-500">
+              {t("cartProduct.specialPrice")}
             </p>
+          )}
+        </div>
+
+        <div
+          className="shrink-0"
+          onClick={(e) => e.preventDefault()}
+        >
+          {data.stock === 0 ? (
+            <span className="whitespace-nowrap text-[10px] font-semibold text-red-500">
+              {t("cartProduct.unavailable")}
+            </span>
           ) : (
             <AddToCartButton data={data} />
           )}
@@ -67,185 +190,3 @@ const CartProduct = ({ data }) => {
 };
 
 export default CartProduct;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import React from "react";
-// import { Link } from "react-router-dom";
-// import { DisplayPriceInRupees } from "../utils/DisplayPriceInRupees";
-// import { validURLConvert } from "../utils/ValidUrlConverter";
-// import { pricewithDiscount } from "../utils/PriceWithDiscount";
-// import AddToCartButton from "./AddToCartButton";
-// import { formatProductDate } from "../utils/FormatDate";
-
-// const CartProduct = ({ data }) => {
-//   const url = `/product/${validURLConvert(data.name)}-${data._id}`;
-
-//   return (
-//     <Link
-//       to={url}
-//       className="
-//         w-full min-w-0
-//         h-full
-//         grid grid-rows-[auto_auto_1fr_auto_auto]
-//         gap-2
-//         rounded-lg
-//         border border-gray-300
-//         bg-white
-//         px-2 py-3
-//         shadow-sm
-//         cursor-pointer
-//         overflow-hidden
-//         transition
-//         hover:shadow-md
-//         dark:bg-gray-500/30
-//         dark:border-transparent
-//       "
-//     >
-//       {/* Product Image */}
-//       <div
-//         className="
-//           w-full
-//           h-28
-//           sm:h-32
-//           lg:h-36
-//           rounded-md
-//           overflow-hidden
-//           flex items-center justify-center
-//         "
-//       >
-//         <img
-//           src={data.image?.[0]}
-//           alt={data.name}
-//           className="w-full h-full object-contain"
-//         />
-//       </div>
-
-//       {/* Date + Discount */}
-//       <div className="w-full min-w-0 flex items-center gap-1 overflow-hidden">
-//         <div
-//           className="
-//             min-w-0
-//             max-w-full
-//             rounded-md
-//             px-2 py-1
-//             text-[10px] sm:text-xs
-//             text-green-600
-//             bg-green-100
-//             dark:bg-blue-200
-//             dark:text-blue-600
-//             truncate
-//           "
-//         >
-//           {formatProductDate(data.createdAt)}
-//         </div>
-
-//         {data.discount > 0 && (
-//           <p
-//             className="
-//               shrink-0
-//               rounded-full
-//               bg-green-200
-//               px-2 py-1
-//               text-[10px] sm:text-xs
-//               font-medium
-//               text-green-700
-//               dark:bg-blue-600
-//               dark:text-teal-50
-//               whitespace-nowrap
-//             "
-//           >
-//             {data.discount}% OFF
-//           </p>
-//         )}
-//       </div>
-
-//       {/* Product Name */}
-//       <div
-//         className="
-//           min-w-0
-//           px-1
-//           font-medium
-//           text-sm
-//           lg:text-base
-//           leading-5
-//           line-clamp-2
-//           break-words
-//           dark:text-blue-600
-//         "
-//       >
-//         {data.name}
-//       </div>
-
-//       {/* Product Unit */}
-//       <div
-//         className="
-//           min-w-0
-//           px-1
-//           text-xs
-//           sm:text-sm
-//           lg:text-base
-//           truncate
-//           dark:text-white
-//         "
-//       >
-//         {data.unit}
-//       </div>
-
-//       {/* Price + Cart Action */}
-//       <div
-//         className="
-//           min-w-0
-//           w-full
-//           flex
-//           items-center
-//           justify-between
-//           gap-2
-//           px-1
-//         "
-//       >
-//         {/* Price */}
-//         <div
-//           className="
-//             min-w-0
-//             flex-1
-//             font-semibold
-//             text-sm
-//             sm:text-base
-//             lg:text-lg
-//             truncate
-//             dark:text-neutral-100
-//           "
-//         >
-//           {DisplayPriceInRupees(pricewithDiscount(data.price, data.discount))}
-//         </div>
-
-//         {/* Cart Button */}
-//         <div className="shrink-0">
-//           {data.stock === 0 ? (
-//             <p className="text-[10px] sm:text-xs text-center text-red-600 dark:text-red-600 whitespace-nowrap">
-//               Out Of Stock
-//             </p>
-//           ) : (
-//             <AddToCartButton data={data} />
-//           )}
-//         </div>
-//       </div>
-//     </Link>
-//   );
-// };
-
-// export default CartProduct;

@@ -1,215 +1,23 @@
-// import React, { useEffect, useState } from "react";
-// import SummaryApi from "../components/Common/SummerCommon";
-// import Axios from "../utils/Axios";
-// import AxiosToastError from "../utils/AxiosToatsError";
-// import Loading from "../components/Loading";
-
-// const OrderAdmin = () => {
-//   const [orderData, setOrderData] = useState([]);
-//   const [loading, setLoading] = useState(false);
-
-//   const fetchOrderData = async () => {
-//     try {
-//       setLoading(true);
-
-//       const response = await Axios({
-//         ...SummaryApi.getAllOrders,
-//       });
-
-//       const { data: responseData } = response;
-
-//       if (responseData.success) {
-//         setOrderData(responseData.data);
-//       }
-//     } catch (error) {
-//       AxiosToastError(error);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchOrderData();
-//   }, []);
-
-//   return (
-//     <section className="p-2 sm:p-4 bg-blue-50 dark:bg-slate-700 min-h-screen overflow-x-hidden">
-//       {/* <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-4"> */}
-//       <div className="w-full min-w-0 bg-white dark:bg-slate-800 rounded-lg shadow-md p-2 sm:p-4">
-//         <h2 className="text-xl font-semibold dark:text-white mb-4">Orders</h2>
-
-//         {loading && <Loading />}
-
-//         {!loading && orderData.length === 0 && (
-//           <p className="text-center py-10 text-gray-500">No orders found</p>
-//         )}
-
-//         <div className="grid gap-4">
-//           {orderData.map((order) => (
-//             <div
-//               key={order._id}
-//               className="border border-gray-200 dark:border-gray-600 rounded-lg p-4 bg-white dark:bg-slate-900"
-//             >
-//               {/* Order information */}
-//               {/* <div className="flex flex-col gap-2 mb-4"> */}
-//               <div className="flex flex-col gap-2 mb-4 min-w-0">
-//                 <p className="font-semibold dark:text-white break-words">
-//                   Order ID:
-//                   <span className="font-normal ml-2 break-all">
-//                     {order.orderId}
-//                   </span>
-//                 </p>
-
-//                 <p className="dark:text-white break-words">
-//                   Customer:
-//                   <span className="ml-2 break-words">
-//                     {order.userId?.name || "Unknown"}
-//                   </span>
-//                 </p>
-
-//                 <p className="dark:text-white break-words">
-//                   Email:
-//                   <span className="ml-2 break-all">
-//                     {order.userId?.email || "-"}
-//                   </span>
-//                 </p>
-
-//                 <p className="dark:text-white">
-//                   Mobile:
-//                   <span className="ml-2">{order.userId?.mobile || "-"}</span>
-//                 </p>
-//               </div>
-
-//               {/* Product */}
-//               <div className="flex gap-4 border-t border-gray-200 dark:border-gray-600 pt-4">
-//                 <div className="w-24 h-24 shrink-0 bg-gray-100 rounded overflow-hidden">
-//                   <img
-//                     src={order.product_details?.image?.[0]}
-//                     alt={order.product_details?.name}
-//                     className="w-full h-full object-contain"
-//                   />
-//                 </div>
-
-//                 <div className="min-w-0">
-//                   <h3 className="font-semibold dark:text-white">
-//                     {order.product_details?.name}
-//                   </h3>
-
-//                   <p className="mt-2 dark:text-gray-300">
-//                     Total:
-//                     <span className="font-semibold ml-2">
-//                       EGP {order.totalAmt}
-//                     </span>
-//                   </p>
-
-//                   <p className="dark:text-gray-300">
-//                     Payment:
-//                     <span className="ml-2">{order.payment_status}</span>
-//                   </p>
-//                 </div>
-//               </div>
-
-//               {/* Address */}
-//               {/* {order.delivery_address && (
-//                 <div className="border-t border-gray-200 dark:border-gray-600 mt-4 pt-4">
-//                   <h3 className="font-semibold dark:text-white mb-2">
-//                     Delivery Address
-//                   </h3>
-
-//                   <p className="dark:text-gray-300">
-//                     {order.delivery_address.address_line}
-//                   </p>
-
-//                   <p className="dark:text-gray-300">
-//                     {order.delivery_address.city},{" "}
-//                     {order.delivery_address.state}
-//                   </p>
-
-//                   <p className="dark:text-gray-300">
-//                     {order.delivery_address.country} -{" "}
-//                     {order.delivery_address.pincode}
-//                   </p>
-
-//                   <p className="dark:text-gray-300">
-//                     Mobile: {order.delivery_address.mobile}
-//                   </p>
-//                 </div>
-//               )} */}
-
-//               {/* Delivery Information */}
-//               {order.delivery_address && (
-//                 <div className="border-t border-gray-200 dark:border-gray-600 mt-4 pt-4">
-//                   <h3 className="font-semibold dark:text-white mb-3">
-//                     Delivery Information
-//                   </h3>
-
-//                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-//                     {/* Governorate */}
-//                     <p className="dark:text-gray-300 break-words">
-//                       Governorate:
-//                       <span className="ml-2 font-medium text-gray-900 dark:text-white">
-//                         {order.delivery_address.state || "-"}
-//                       </span>
-//                     </p>
-
-//                     {/* Country */}
-//                     <p className="dark:text-gray-300 break-words">
-//                       Country:
-//                       <span className="ml-2 font-medium text-gray-900 dark:text-white">
-//                         {order.delivery_address.country || "-"}
-//                       </span>
-//                     </p>
-
-//                     {/* City */}
-//                     <p className="dark:text-gray-300 break-words">
-//                       City:
-//                       <span className="ml-2 font-medium text-gray-900 dark:text-white">
-//                         {order.delivery_address.city || "-"}
-//                       </span>
-//                     </p>
-
-//                     {/* Pincode */}
-//                     <p className="dark:text-gray-300 break-words">
-//                       Pincode:
-//                       <span className="ml-2 font-medium text-gray-900 dark:text-white">
-//                         {order.delivery_address.pincode || "-"}
-//                       </span>
-//                     </p>
-//                   </div>
-
-//                   {/* Address */}
-//                   <div className="mt-3">
-//                     <p className="dark:text-gray-300 break-words">
-//                       Address:
-//                       <span className="ml-2 font-medium text-gray-900 dark:text-white">
-//                         {order.delivery_address.address_line || "-"}
-//                       </span>
-//                     </p>
-//                   </div>
-
-//                   {/* Mobile */}
-//                   <div className="mt-2">
-//                     <p className="dark:text-gray-300 break-words">
-//                       Mobile:
-//                       <span className="ml-2 font-medium text-gray-900 dark:text-white">
-//                         {order.delivery_address.mobile || "-"}
-//                       </span>
-//                     </p>
-//                   </div>
-//                 </div>
-//               )}
-
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default OrderAdmin;
 
 import React, { useEffect, useMemo, useState } from "react";
+import {
+  FiRefreshCw,
+  FiShoppingBag,
+  FiDollarSign,
+  FiUsers,
+  FiPackage,
+  FiSearch,
+  FiCalendar,
+  FiX,
+  FiMapPin,
+  FiCreditCard,
+  FiUser,
+  FiMail,
+  FiPhone,
+  FiClock,
+  FiHash,
+} from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 
 import SummaryApi from "../components/Common/SummerCommon";
 import Axios from "../utils/Axios";
@@ -217,6 +25,9 @@ import AxiosToastError from "../utils/AxiosToatsError";
 import Loading from "../components/Loading";
 
 const OrderAdmin = () => {
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith("ar");
+
   const [orderData, setOrderData] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -228,9 +39,7 @@ const OrderAdmin = () => {
     to: "",
   });
 
-  // =========================
   // Fetch Orders
-  // =========================
   const fetchOrderData = async () => {
     try {
       setLoading(true);
@@ -255,9 +64,7 @@ const OrderAdmin = () => {
     fetchOrderData();
   }, []);
 
-  // =========================
   // Group Products By Order ID
-  // =========================
   const groupedOrders = useMemo(() => {
     const ordersMap = new Map();
 
@@ -277,11 +84,8 @@ const OrderAdmin = () => {
 
       currentOrder.products.push({
         ...order.product_details,
-
         productId: order.productId,
-
         quantity: Number(order.quantity || 1),
-
         itemTotalAmt: Number(order.itemTotalAmt || 0),
       });
     });
@@ -289,51 +93,42 @@ const OrderAdmin = () => {
     return Array.from(ordersMap.values());
   }, [orderData]);
 
-  // =========================
   // Date Helpers
-  // =========================
   const startOfDay = (date) => {
     const result = new Date(date);
-
     result.setHours(0, 0, 0, 0);
-
     return result;
   };
 
   const endOfDay = (date) => {
     const result = new Date(date);
-
     result.setHours(23, 59, 59, 999);
-
     return result;
   };
 
-  // =========================
   // Filter Orders
-  // =========================
   const filteredOrders = useMemo(() => {
     const now = new Date();
 
     return groupedOrders
       .filter((order) => {
-        if (!order.createdAt) return true;
+        if (filter === "all") return true;
+
+        if (!order.createdAt) return false;
 
         const orderDate = new Date(order.createdAt);
 
-        // All
-        if (filter === "all") {
-          return true;
-        }
+        if (Number.isNaN(orderDate.getTime())) return false;
 
-        // Today
         if (filter === "today") {
-          return orderDate >= startOfDay(now) && orderDate <= endOfDay(now);
+          return (
+            orderDate >= startOfDay(now) &&
+            orderDate <= endOfDay(now)
+          );
         }
 
-        // Yesterday
         if (filter === "yesterday") {
           const yesterday = new Date(now);
-
           yesterday.setDate(yesterday.getDate() - 1);
 
           return (
@@ -342,47 +137,45 @@ const OrderAdmin = () => {
           );
         }
 
-        // Last 7 Days
         if (filter === "7days") {
           const date = new Date(now);
-
           date.setDate(date.getDate() - 6);
 
           return orderDate >= startOfDay(date);
         }
 
-        // Last 30 Days
         if (filter === "30days") {
           const date = new Date(now);
-
           date.setDate(date.getDate() - 29);
 
           return orderDate >= startOfDay(date);
         }
 
-        // This Month
         if (filter === "month") {
-          const startMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+          const startMonth = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            1
+          );
 
           return orderDate >= startMonth;
         }
 
-        // Custom
         if (filter === "custom") {
           if (customDate.from) {
-            const from = startOfDay(new Date(`${customDate.from}T00:00:00`));
+            const from = startOfDay(
+              new Date(`${customDate.from}T00:00:00`)
+            );
 
-            if (orderDate < from) {
-              return false;
-            }
+            if (orderDate < from) return false;
           }
 
           if (customDate.to) {
-            const to = endOfDay(new Date(`${customDate.to}T00:00:00`));
+            const to = endOfDay(
+              new Date(`${customDate.to}T00:00:00`)
+            );
 
-            if (orderDate > to) {
-              return false;
-            }
+            if (orderDate > to) return false;
           }
 
           return true;
@@ -407,32 +200,38 @@ const OrderAdmin = () => {
             .includes(value)
         );
       })
-      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt || 0) -
+          new Date(a.createdAt || 0)
+      );
   }, [groupedOrders, filter, customDate, search]);
 
-  // =========================
   // Statistics
-  // =========================
   const statistics = useMemo(() => {
     const totalOrders = filteredOrders.length;
 
     const totalSales = filteredOrders.reduce(
-      (total, order) => total + Number(order.totalAmt || 0),
-      0,
+      (total, order) =>
+        total + Number(order.totalAmt || 0),
+      0
     );
 
     const customers = new Set(
-      filteredOrders.map((order) => order.userId?._id).filter(Boolean),
+      filteredOrders
+        .map((order) => order.userId?._id)
+        .filter(Boolean)
     );
 
     const productsSold = filteredOrders.reduce(
       (total, order) =>
         total +
         order.products.reduce(
-          (sum, product) => sum + Number(product.quantity || 1),
-          0,
+          (sum, product) =>
+            sum + Number(product.quantity || 1),
+          0
         ),
-      0,
+      0
     );
 
     return {
@@ -443,194 +242,306 @@ const OrderAdmin = () => {
     };
   }, [filteredOrders]);
 
-  // =========================
-  // Date
-  // =========================
+  // Date Formatting
   const formatDate = (date) => {
     if (!date) return "-";
 
-    return new Date(date).toLocaleDateString("en-EG", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
+    return new Date(date).toLocaleDateString(
+      isArabic ? "ar-EG" : "en-EG",
+      {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }
+    );
   };
 
-  // =========================
-  // Time
-  // =========================
+  // Time Formatting
   const formatTime = (date) => {
     if (!date) return "-";
 
-    return new Date(date).toLocaleTimeString("en-EG", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    return new Date(date).toLocaleTimeString(
+      isArabic ? "ar-EG" : "en-EG",
+      {
+        hour: "2-digit",
+        minute: "2-digit",
+      }
+    );
   };
 
-  // =========================
-  // Clear
-  // =========================
+  // Currency Formatting
+  const formatPrice = (price) => {
+    return `${Number(price || 0).toLocaleString(
+      isArabic ? "ar-EG" : "en-EG"
+    )} ${t("orderAdmin.currency")}`;
+  };
+
+  // Clear Filters
   const clearFilters = () => {
     setFilter("all");
-
     setSearch("");
-
     setCustomDate({
       from: "",
       to: "",
     });
   };
 
-  return (
-    <section className="p-2 sm:p-4 bg-blue-50 dark:bg-slate-700 min-h-screen">
-      <div className="w-full bg-white dark:bg-slate-800 rounded-xl shadow-md p-3 sm:p-5">
-        {/* HEADER */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-2xl font-bold dark:text-white">Orders</h2>
+  const filterOptions = [
+    ["all", t("orderAdmin.all")],
+    ["today", t("orderAdmin.today")],
+    ["yesterday", t("orderAdmin.yesterday")],
+    ["7days", t("orderAdmin.last7Days")],
+    ["30days", t("orderAdmin.last30Days")],
+    ["month", t("orderAdmin.thisMonth")],
+    ["custom", t("orderAdmin.custom")],
+  ];
 
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Monitor and manage customer orders
-            </p>
+  const statCards = [
+    {
+      title: t("orderAdmin.orders"),
+      value: statistics.totalOrders,
+      icon: FiShoppingBag,
+      color: "text-emerald-600",
+      bg: "bg-emerald-50 dark:bg-emerald-500/10",
+    },
+    {
+      title: t("orderAdmin.sales"),
+      value: formatPrice(statistics.totalSales),
+      icon: FiDollarSign,
+      color: "text-blue-600",
+      bg: "bg-blue-50 dark:bg-blue-500/10",
+    },
+    {
+      title: t("orderAdmin.customers"),
+      value: statistics.customers,
+      icon: FiUsers,
+      color: "text-purple-600",
+      bg: "bg-purple-50 dark:bg-purple-500/10",
+    },
+    {
+      title: t("orderAdmin.productsSold"),
+      value: statistics.productsSold,
+      icon: FiPackage,
+      color: "text-orange-600",
+      bg: "bg-orange-50 dark:bg-orange-500/10",
+    },
+  ];
+
+  return (
+    <section
+      dir={isArabic ? "rtl" : "ltr"}
+      className="min-h-screen bg-slate-50 p-3 dark:bg-slate-950 sm:p-5"
+    >
+      <div className="mx-auto w-full space-y-5">
+
+        {/* HEADER */}
+        <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-blue-400">
+              <FiShoppingBag size={23} />
+            </div>
+
+            <div>
+              <h2 className="text-xl font-bold text-slate-800 dark:text-white sm:text-2xl">
+                {t("orderAdmin.title")}
+              </h2>
+
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                {t("orderAdmin.description")}
+                
+              </p>
+            </div>
           </div>
 
           <button
             onClick={fetchOrderData}
             disabled={loading}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-cyan-600 dark:hover:bg-cyan-700 cursor-pointer"
           >
-            Refresh
+            <FiRefreshCw
+              className={loading ? "animate-spin" : ""}
+              size={17}
+            />
+            {t("orderAdmin.refresh")}
           </button>
         </div>
 
         {/* STATISTICS */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-          <div className="p-4 rounded-xl bg-blue-50 dark:bg-slate-700">
-            <p className="text-sm text-gray-500 dark:text-gray-300">Orders</p>
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          {statCards.map((item, index) => {
+            const Icon = item.icon;
 
-            <p className="text-2xl font-bold text-blue-600">
-              {statistics.totalOrders}
-            </p>
-          </div>
+            return (
+              <div
+                key={index}
+                className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 sm:p-5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
+                    {item.title}
+                  </p>
 
-          <div className="p-4 rounded-xl bg-green-50 dark:bg-slate-700">
-            <p className="text-sm text-gray-500 dark:text-gray-300">Sales</p>
+                  <div
+                    className={`flex dark:text-blue-700 h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
+                  >
+                    <Icon size={18} />
+                  </div>
+                </div>
 
-            <p className="text-2xl font-bold text-green-600">
-              EGP {statistics.totalSales.toLocaleString()}
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-purple-50 dark:bg-slate-700">
-            <p className="text-sm text-gray-500 dark:text-gray-300">
-              Customers
-            </p>
-
-            <p className="text-2xl font-bold text-purple-600">
-              {statistics.customers}
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-orange-50 dark:bg-slate-700">
-            <p className="text-sm text-gray-500 dark:text-gray-300">
-              Products Sold
-            </p>
-
-            <p className="text-2xl font-bold text-orange-600">
-              {statistics.productsSold}
-            </p>
-          </div>
+                <p className={`mt-3 dark:text-yellow-500 break-words text-xl font-bold ${item.color} sm:text-2xl`}>
+                  {item.value} 
+                </p>
+              </div>
+            );
+          })}
         </div>
 
         {/* FILTERS */}
-        <div className="bg-gray-50 dark:bg-slate-700 rounded-xl p-3 mb-6">
-          <div className="flex flex-col lg:flex-row gap-3">
-            <div className="flex flex-wrap gap-2">
-              {[
-                ["all", "All"],
-                ["today", "Today"],
-                ["yesterday", "Yesterday"],
-                ["7days", "Last 7 Days"],
-                ["30days", "Last 30 Days"],
-                ["month", "This Month"],
-                ["custom", "Custom"],
-              ].map(([value, label]) => (
-                <button
-                  key={value}
-                  onClick={() => setFilter(value)}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium ${
-                    filter === value
-                      ? "bg-blue-600 text-white"
-                      : "bg-white dark:bg-slate-800 dark:text-white border dark:border-slate-600"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div className="mb-4 flex items-center gap-2">
+            <FiCalendar className="text-emerald-600 dark:text-cyan-600" size={19} />
 
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search order / customer / email..."
-              className="lg:ml-auto w-full lg:w-72 px-4 py-2 rounded-lg border dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-            />
+            <h3 className="font-bold text-slate-800 dark:text-white">
+              {t("orderAdmin.filterOrders")}
+            </h3>
+            
           </div>
 
-          {/* CUSTOM DATE */}
-          {filter === "custom" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-              <input
-                type="date"
-                value={customDate.from}
-                onChange={(e) =>
-                  setCustomDate({
-                    ...customDate,
-                    from: e.target.value,
-                  })
-                }
-                className="px-3 py-2 rounded-lg border dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-              />
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+              <div className="flex flex-wrap gap-2">
+                
+                {filterOptions.map(([value, label]) => (
+                  <button
+                    key={value}
+                    onClick={() => setFilter(value)}
+                    className={`rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm ${filter === value
+                        ? "bg-emerald-600 dark:bg-cyan-600 text-white shadow-sm"
+                        : "border border-slate-200 bg-white text-slate-600 hover:border-emerald-500 cursor-pointer dark:hover:border-cyan-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-blue-400"
+                      }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
 
-              <input
-                type="date"
-                value={customDate.to}
-                onChange={(e) =>
-                  setCustomDate({
-                    ...customDate,
-                    to: e.target.value,
-                  })
-                }
-                className="px-3 py-2 rounded-lg border dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-              />
+              <div className="relative w-full xl:max-w-xs">
+                <FiSearch
+                  className={`absolute top-1/2 -translate-y-1/2 text-slate-400 ${isArabic ? "right-3" : "left-3"
+                    }`}
+                  size={18}
+                />
+
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={t("orderAdmin.searchPlaceholder")}
+                  className={`w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 dark:focus:border-cyan-500 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-800 ${isArabic ? "pr-10 pl-4" : "pl-10 pr-4"
+                    }`}
+                />
+              </div>
             </div>
-          )}
 
-          <div className="flex justify-between mt-3">
-            <p className="text-sm text-gray-500 dark:text-gray-300">
-              Showing <strong>{filteredOrders.length}</strong> orders
-            </p>
+            {/* CUSTOM DATE */}
+            {filter === "custom" && (
+              <div className="grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70 sm:grid-cols-2">
+                <div>
+                  <label className="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    {t("orderAdmin.fromDate")} 
+                    
+                  </label>
+                  <input
+                    type="date"
+                    value={customDate.from}
+                    max={customDate.to || undefined}
+                    onChange={(e) =>
+                      setCustomDate((prev) => ({
+                        ...prev,
+                        from: e.target.value,
+                      }))
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                </div>
+                
 
-            {(filter !== "all" ||
-              search ||
-              customDate.from ||
-              customDate.to) && (
-              <button onClick={clearFilters} className="text-sm text-red-500">
-                Clear Filters
-              </button>
+                <div>
+                  <label className="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    {t("orderAdmin.toDate")}
+                  </label>
+
+                  <input
+                    type="date"
+                    value={customDate.to}
+                    min={customDate.from || undefined}
+                    onChange={(e) =>
+                      setCustomDate((prev) => ({
+                        ...prev,
+                        to: e.target.value,
+                      }))
+                    }
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                </div>
+              </div>
             )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                {t("orderAdmin.showing")}{" "}
+                <strong className="text-emerald-600 dark:text-emerald-400">
+                  {filteredOrders.length}
+                </strong>{" "}
+                {t("orderAdmin.orders")}
+              </p>
+
+              {(filter !== "all" ||
+                search ||
+                customDate.from ||
+                customDate.to) && (
+                  <button
+                    onClick={clearFilters}
+                    className="flex items-center gap-1.5 text-sm font-semibold text-red-500 transition hover:text-red-600"
+                  >
+                    <FiX size={16} />
+                    {t("orderAdmin.clearFilters")}
+                  </button>
+                )}
+            </div>
           </div>
         </div>
 
         {/* LOADING */}
-        {loading && <Loading />}
+        {loading && (
+          <div className="rounded-2xl border border-slate-100 bg-white py-10 dark:border-slate-800 dark:bg-slate-900">
+            <Loading />
+          </div>
+        )}
 
         {/* EMPTY */}
         {!loading && filteredOrders.length === 0 && (
-          <div className="text-center py-16 text-gray-500">
-            No orders found.
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800">
+              <FiShoppingBag size={30} />
+            </div>
+
+            <h3 className="font-bold text-slate-700 dark:text-white">
+              {t("orderAdmin.noOrders")}
+            </h3>
+
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              {t("orderAdmin.noOrdersDescription")}
+            </p>
+
+            {(filter !== "all" || search || customDate.from || customDate.to) && (
+              <button
+                onClick={clearFilters}
+                className="mt-4 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              >
+                {t("orderAdmin.clearFilters")}
+              </button>
+            )}
           </div>
         )}
 
@@ -639,58 +550,82 @@ const OrderAdmin = () => {
           filteredOrders.map((order) => (
             <div
               key={order.orderId}
-              className="border border-gray-200 dark:border-slate-600 rounded-xl mb-4 overflow-hidden"
+              className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               {/* ORDER HEADER */}
-              <div className="p-4 bg-gray-50 dark:bg-slate-900">
-                <div className="flex flex-col sm:flex-row sm:justify-between gap-3">
-                  <div>
-                    <h3 className="font-bold dark:text-white">
-                      Order #{order.orderId}
+              <div className="flex flex-col gap-4 bg-slate-50 p-4 dark:bg-slate-800/70 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                      <FiHash size={17} />
+                    </span>
+
+                    <h3 className="break-all text-base font-bold text-slate-800 dark:text-white">
+                      {t("orderAdmin.orderNumber")} #{order.orderId}
                     </h3>
-
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                      {formatDate(order.createdAt)}
-                      {" • "}
-                      {formatTime(order.createdAt)}
-                    </p>
                   </div>
 
-                  <div className="sm:text-right">
-                    <p className="text-xs text-gray-500">Order Total</p>
+                  <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <FiCalendar size={14} />
+                    {formatDate(order.createdAt)}
 
-                    <p className="text-xl font-bold text-blue-600">
-                      EGP {Number(order.totalAmt || 0).toLocaleString()}
-                    </p>
-                  </div>
+                    <span>•</span>
+
+                    <FiClock size={14} />
+                    {formatTime(order.createdAt)}
+                  </p>
+                </div>
+
+                <div className="sm:text-end">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {t("orderAdmin.orderTotal")}
+                  </p>
+
+                  <p className="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                    {formatPrice(order.totalAmt)}
+                  </p>
                 </div>
               </div>
 
               {/* CUSTOMER */}
-              <div className="p-4 border-t dark:border-slate-600">
-                <h4 className="font-semibold dark:text-white mb-3">Customer</h4>
+              <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
+                <div className="mb-4 flex items-center gap-2">
+                  <FiUser className="text-emerald-600" size={18} />
 
-                <div className="grid sm:grid-cols-3 gap-3">
-                  <div>
-                    <p className="text-xs text-gray-500">Name</p>
+                  <h4 className="font-bold text-slate-800 dark:text-white">
+                    {t("orderAdmin.customer")}
+                  </h4>
+                </div>
 
-                    <p className="font-medium dark:text-white">
-                      {order.userId?.name || "Unknown"}
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="min-w-0">
+                    <p className="mb-1 text-xs text-slate-400">
+                      {t("orderAdmin.name")}
+                    </p>
+
+                    <p className="break-words text-sm font-semibold text-slate-700 dark:text-slate-200">
+                      {order.userId?.name || t("orderAdmin.unknown")}
                     </p>
                   </div>
 
-                  <div>
-                    <p className="text-xs text-gray-500">Email</p>
+                  <div className="min-w-0">
+                    <p className="mb-1 flex items-center gap-1 text-xs text-slate-400">
+                      <FiMail size={13} />
+                      {t("orderAdmin.email")}
+                    </p>
 
-                    <p className="font-medium dark:text-white break-all">
+                    <p className="break-all text-sm font-semibold text-slate-700 dark:text-slate-200">
                       {order.userId?.email || "-"}
                     </p>
                   </div>
 
-                  <div>
-                    <p className="text-xs text-gray-500">Mobile</p>
+                  <div className="min-w-0">
+                    <p className="mb-1 flex items-center gap-1 text-xs text-slate-400">
+                      <FiPhone size={13} />
+                      {t("orderAdmin.mobile")}
+                    </p>
 
-                    <p className="font-medium dark:text-white">
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                       {order.userId?.mobile || "-"}
                     </p>
                   </div>
@@ -698,43 +633,59 @@ const OrderAdmin = () => {
               </div>
 
               {/* PRODUCTS */}
-              <div className="p-4 border-t dark:border-slate-600">
-                <h4 className="font-semibold dark:text-white mb-3">Products</h4>
+              <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <FiPackage className="text-emerald-600" size={18} />
+
+                    <h4 className="font-bold text-slate-800 dark:text-white">
+                      {t("orderAdmin.products")}
+                    </h4>
+                  </div>
+
+                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    {order.products.length} {t("orderAdmin.items")}
+                  </span>
+                </div>
 
                 <div className="space-y-3">
                   {order.products.map((product, index) => (
                     <div
                       key={`${order.orderId}-${index}`}
-                      className="flex gap-3 p-3 rounded-lg bg-gray-50 dark:bg-slate-800"
+                      className="flex min-w-0 gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60 sm:gap-4"
                     >
-                      <div className="w-20 h-20 shrink-0 bg-white rounded-lg overflow-hidden">
-                        <img
-                          src={product.image?.[0]}
-                          alt={product.name}
-                          className="w-full h-full object-contain"
-                        />
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white dark:border-slate-700 dark:bg-slate-900 sm:h-24 sm:w-24">
+                        {product.image?.[0] ? (
+                          <img
+                            src={product.image[0]}
+                            alt={product.name || t("orderAdmin.unknownProduct")}
+                            className="h-full w-full object-contain p-1"
+                          />
+                        ) : (
+                          <FiPackage
+                            size={28}
+                            className="text-slate-300"
+                          />
+                        )}
                       </div>
 
-                      <div className="min-w-0">
-                        <h5 className="font-semibold dark:text-white">
-                          {product.name || "Unknown Product"}
+                      <div className="min-w-0 flex-1">
+                        <h5 className="break-words text-sm font-bold text-slate-800 dark:text-white sm:text-base">
+                          {product.name || t("orderAdmin.unknownProduct")}
                         </h5>
 
-                        <div className="flex flex-wrap gap-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
+                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                           <span>
-                            Quantity:{" "}
-                            <strong className="dark:text-white">
+                            {t("orderAdmin.quantity")}:{" "}
+                            <strong className="text-slate-800 dark:text-white">
                               {product.quantity}
                             </strong>
                           </span>
 
                           <span>
-                            Product Total:{" "}
-                            <strong className="dark:text-white">
-                              EGP{" "}
-                              {Number(
-                                product.itemTotalAmt || 0,
-                              ).toLocaleString()}
+                            {t("orderAdmin.productTotal")}:{" "}
+                            <strong className="text-emerald-600 dark:text-emerald-400">
+                              {formatPrice(product.itemTotalAmt)}
                             </strong>
                           </span>
                         </div>
@@ -745,68 +696,102 @@ const OrderAdmin = () => {
               </div>
 
               {/* PAYMENT */}
-              <div className="p-4 border-t dark:border-slate-600">
+              <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
                 <div className="flex flex-wrap gap-3">
-                  <span className="px-3 py-2 rounded-lg bg-gray-100 dark:bg-slate-700 text-sm dark:text-white">
-                    Payment: <strong>{order.payment_status || "-"}</strong>
-                  </span>
+                  <div className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:text-sm">
+                    <FiCreditCard className="text-emerald-600" size={16} />
 
-                  <span className="px-3 py-2 rounded-lg bg-gray-100 dark:bg-slate-700 text-sm dark:text-white">
-                    Products: <strong>{order.products.length}</strong>
-                  </span>
+                    {t("orderAdmin.payment")}:
+
+                    <strong className="break-all text-slate-800 dark:text-white">
+                      {order.payment_status || "-"}
+                    </strong>
+                  </div>
+
+                  <div className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:text-sm">
+                    <FiPackage className="text-emerald-600" size={16} />
+
+                    {t("orderAdmin.productsCount")}:
+
+                    <strong className="text-slate-800 dark:text-white">
+                      {order.products.length}
+                    </strong>
+                  </div>
                 </div>
               </div>
 
               {/* DELIVERY */}
               {order.delivery_address && (
-                <div className="p-4 border-t dark:border-slate-600">
-                  <h4 className="font-semibold dark:text-white mb-3">
-                    Delivery Information
-                  </h4>
+                <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
+                  <div className="mb-4 flex items-center gap-2">
+                    <FiMapPin className="text-emerald-600" size={18} />
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-                    <p className="text-gray-500">
-                      Governorate:
-                      <strong className="ml-1 dark:text-white">
+                    <h4 className="font-bold text-slate-800 dark:text-white">
+                      {t("orderAdmin.deliveryInformation")}
+                    </h4>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                    <div>
+                      <p className="mb-1 text-xs text-slate-400">
+                        {t("orderAdmin.governorate")}
+                      </p>
+
+                      <p className="break-words font-semibold text-slate-700 dark:text-slate-200">
                         {order.delivery_address.state || "-"}
-                      </strong>
-                    </p>
+                      </p>
+                    </div>
 
-                    <p className="text-gray-500">
-                      City:
-                      <strong className="ml-1 dark:text-white">
+                    <div>
+                      <p className="mb-1 text-xs text-slate-400">
+                        {t("orderAdmin.city")}
+                      </p>
+
+                      <p className="break-words font-semibold text-slate-700 dark:text-slate-200">
                         {order.delivery_address.city || "-"}
-                      </strong>
-                    </p>
+                      </p>
+                    </div>
 
-                    <p className="text-gray-500">
-                      Country:
-                      <strong className="ml-1 dark:text-white">
+                    <div>
+                      <p className="mb-1 text-xs text-slate-400">
+                        {t("orderAdmin.country")}
+                      </p>
+
+                      <p className="break-words font-semibold text-slate-700 dark:text-slate-200">
                         {order.delivery_address.country || "-"}
-                      </strong>
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="mb-1 text-xs text-slate-400">
+                        {t("orderAdmin.pincode")}
+                      </p>
+
+                      <p className="break-words font-semibold text-slate-700 dark:text-slate-200">
+                        {order.delivery_address.pincode || "-"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                    <p className="mb-1 text-xs text-slate-400">
+                      {t("orderAdmin.address")}
                     </p>
 
-                    <p className="text-gray-500">
-                      Pincode:
-                      <strong className="ml-1 dark:text-white">
-                        {order.delivery_address.pincode || "-"}
-                      </strong>
+                    <p className="break-words text-sm font-semibold text-slate-700 dark:text-slate-200">
+                      {order.delivery_address.address_line || "-"}
                     </p>
                   </div>
 
-                  <p className="mt-3 text-sm text-gray-500 break-words">
-                    Address:
-                    <strong className="ml-1 dark:text-white">
-                      {order.delivery_address.address_line || "-"}
-                    </strong>
-                  </p>
+                  <div className="mt-3">
+                    <p className="mb-1 text-xs text-slate-400">
+                      {t("orderAdmin.deliveryMobile")}
+                    </p>
 
-                  <p className="mt-2 text-sm text-gray-500">
-                    Mobile:
-                    <strong className="ml-1 dark:text-white">
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
                       {order.delivery_address.mobile || "-"}
-                    </strong>
-                  </p>
+                    </p>
+                  </div>
                 </div>
               )}
             </div>

@@ -1,108 +1,19 @@
-// import React, { useEffect, useState } from "react";
-// import { IoIosSearch } from "react-icons/io";
-// import { Link, useLocation, useNavigate } from "react-router-dom";
-// import { TypeAnimation } from "react-type-animation";
-// import { FaArrowLeft } from "react-icons/fa";
-// import useMobile from "../hooks/useMobile";
-
-// const Search = () => {
-//   const navigate = useNavigate();
-//   const location = useLocation();
-//   const [isSearchPage, setIsSearchPage] = useState(false);
-//   const [isMobile] = useMobile();
-//   const params = useLocation()
-//   const searchText = params.search.slice(3)
-//   useEffect(() => {
-//     const isSearch = location.pathname === "/search";
-//     setIsSearchPage(isSearch);
-//   }, [location]);
-
-//     // console.log("Search", isSearchPage);
-
-//   const readirectToSearchPage = () => {
-//     navigate("/search");
-//   };
-
-//   const handelOnChange = (e)=>{
-//     const value = e.target.value
-//     const url = `/search?q=${value}`
-//     navigate(url)
-//   }
-
-//   return (
-//     <div
-//       className="w-full min-w-[300px] lg:min-w-[420px] h-11 lg:h-12
-//      rounded-lg border-[0.5px] border-gray-400 overflow-hidden
-//       flex items-center text-neutral-500 bg-slate-50 dark:bg-gray-500/50 group focus-within:border-amber-400"
-//       id="search"
-//       >
-//       <div id="search-bar">
-//         {
-
-//         (isMobile && isSearchPage) ? (
-//           <Link to={"/"}
-//             className="flex justify-center items-center
-//        h-full p-2 m-1 text-neutral-600 cursor-pointer group-focus-within:text-amber-400
-//         bg-white rounded-full shadow-md dark:bg-black/50"
-//           >
-//             <FaArrowLeft size={20} />
-//           </Link>
-//         ) : (
-//           <button
-//             className="flex justify-center items-center
-//          h-full p-3 text-neutral-600 cursor-pointer group-focus-within:text-amber-400"
-//           >
-//             <IoIosSearch size={23} className="dark:text-orange-200" />
-//           </button>
-//         )}
-//       </div>
-//       <div className="w-full h-full" id="search-bar2">
-//         {!isSearchPage ? (
-//           <div
-//             onClick={readirectToSearchPage}
-//             className="w-full h-full flex items-center"
-//           >
-//             <TypeAnimation
-//               sequence={[
-//                 // Same substring at the start will only be typed out once, initially
-
-//               ]}
-//               wrapper="span"
-//               speed={50}
-//               repeat={Infinity}
-//             />
-//           </div>
-//         ) : (
-//           <div className="w-full h-full">
-//             <input
-//               type="text"
-//               placeholder="Search for atta dal and more."
-//               autoFocus
-//               defaultValue={searchText}
-//               className="bg-transparent w-full h-full outline-none dark:text-yellow-300"
-//               onChange={handelOnChange}
-//               id="search-inp"
-
-//             />
-//           </div>
-//         )}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Search;
 
 import React, { useEffect, useState } from "react";
 import { IoIosSearch } from "react-icons/io";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { TypeAnimation } from "react-type-animation";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import useMobile from "../hooks/useMobile";
+import { useTranslation } from "react-i18next";
 
 const Search = () => {
   const navigate = useNavigate();
   const location = useLocation();
+
+  const { t, i18n } = useTranslation();
+
+  const isArabic = i18n.language.startsWith("ar");
 
   const [isSearchPage, setIsSearchPage] = useState(false);
   const [isMobile] = useMobile();
@@ -122,6 +33,36 @@ const Search = () => {
     const value = e.target.value;
     navigate(`/search?q=${encodeURIComponent(value)}`);
   };
+
+  const searchExamples = isArabic
+    ? [
+        "ابحث عن اللحوم",
+        1000,
+        "ابحث عن الأسماك",
+        1000,
+        "ابحث عن الخبز",
+        1000,
+        "ابحث عن الجزر",
+        1000,
+        "ابحث عن التفاح",
+        1000,
+        "ابحث عن المنتجات",
+        1000,
+      ]
+    : [
+        'Search "meat"',
+        1000,
+        'Search "fish"',
+        1000,
+        'Search "bread"',
+        1000,
+        'Search "carrot"',
+        1000,
+        'Search "Apple"',
+        1000,
+        'Search "banana"',
+        1000,
+      ];
 
   return (
     <div
@@ -149,50 +90,38 @@ const Search = () => {
       {/* Search / Back Button */}
       <div
         id="search-bar"
-        className="
-          shrink-0
-          h-full
-          flex
-          items-center
-        "
+        className="shrink-0 h-full flex items-center"
       >
         {isMobile && isSearchPage ? (
           <Link
             to="/"
+            aria-label={t("common.back")}
             className="
-              flex
-              justify-center
-              items-center
-              h-8
-              w-8
-              min-w-8
-              m-1
+              flex justify-center items-center
+              h-8 w-8 min-w-8 m-1
               text-neutral-600
               cursor-pointer
               group-focus-within:text-amber-400
-              bg-white
-              rounded-full
-              shadow-md
+              bg-white rounded-full shadow-md
               dark:bg-black/50
             "
           >
-            <FaArrowLeft size={16} />
+            {isArabic ? (
+              <FaArrowRight size={16} />
+            ) : (
+              <FaArrowLeft size={16} />
+            )}
           </Link>
         ) : (
           <button
             type="button"
             onClick={redirectToSearchPage}
-            aria-label="Search"
+            aria-label={t("header.search")}
             className="
-              flex
-              justify-center
-              items-center
-              h-full
-              px-2
-              min-[300px]:px-3
+              flex justify-center items-center
+              h-full px-2 min-[300px]:px-3
               text-neutral-600
-              cursor-pointer
-              shrink-0
+              cursor-pointer shrink-0
               group-focus-within:text-amber-400
             "
           >
@@ -204,56 +133,31 @@ const Search = () => {
       {/* Search Content */}
       <div
         id="search-bar2"
-        className="
-          flex-1
-          min-w-0
-          w-full
-          h-full
-          overflow-hidden
-        "
+        className="flex-1 min-w-0 w-full h-full overflow-hidden"
       >
         {!isSearchPage ? (
           <button
             type="button"
             onClick={redirectToSearchPage}
             className="
-              w-full
-              h-full
-              min-w-0
-              flex
-              items-center
-              text-left
-              overflow-hidden
-              whitespace-nowrap
+              w-full h-full min-w-0
+              flex items-center
+              text-start
+              overflow-hidden whitespace-nowrap
               cursor-text
             "
           >
             <span
               className="
-                min-w-0
-                max-w-full
-                overflow-hidden
-                whitespace-nowrap
+                min-w-0 max-w-full
+                overflow-hidden whitespace-nowrap
                 text-ellipsis
-                text-sm
-                min-[300px]:text-base
+                text-sm min-[300px]:text-base
               "
             >
               <TypeAnimation
-                sequence={[
-                  'Search "t-shirt"',
-                  1000, // wait 1s before replacing "Mice" with "Hamsters"
-                  'Search "laptop"',
-                  1000,
-                  'Search "gaming"',
-                  1000,
-                  'Search "airpods"',
-                  1000,
-                  'Search "watch"',
-                  1000,
-                  'Search "iphone"',
-                  1000,
-                ]}
+                key={i18n.language}
+                sequence={searchExamples}
                 wrapper="span"
                 speed={50}
                 repeat={Infinity}
@@ -264,23 +168,20 @@ const Search = () => {
           <div className="w-full h-full min-w-0">
             <input
               type="text"
-              placeholder="Search for atta dal and more."
+              placeholder={t("header.searchPlaceholder")}
               autoFocus
-              defaultValue={searchText}
+              value={searchText}
               onChange={handleOnChange}
               id="search-inp"
+              dir={isArabic ? "rtl" : "ltr"}
               className="
                 bg-transparent
-                w-full
-                h-full
-                min-w-0
-                max-w-full
-                px-1
-                outline-none
-                truncate
+                w-full h-full min-w-0 max-w-full
+                px-2 outline-none truncate
                 dark:text-yellow-300
-                text-sm
-                min-[300px]:text-base
+                text-sm min-[300px]:text-base
+                placeholder:text-gray-500
+                dark:placeholder:text-gray-300
               "
             />
           </div>

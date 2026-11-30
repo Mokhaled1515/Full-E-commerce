@@ -14,7 +14,7 @@ import productRouter from "./route/product.model.js";
 import cartRouter from "./route/cart.route.js";
 import addressRouter from "./route/address.route.js";
 import orderRouter from "./route/order.route.js";
-
+import analyticsRouter from "./route/analytics.route.js";
 
 console.log(
   "SECRET_KEY_ACCESS_TOKEN exists:",
@@ -41,7 +41,7 @@ app.use(
 );
 
 
-const PORT = 8080 || process.env.PORT;
+const PORT = process.env.PORT || 8080;
 
 app.get("/", (request, response) => {
   ///server to client
@@ -58,6 +58,7 @@ app.use("/api/product", productRouter);
 app.use("/api/cart", cartRouter);
 app.use("/api/address", addressRouter);
 app.use("/api/order", orderRouter);
+app.use("/api/analytics", analyticsRouter);
 
 connectDB().then(() => {
   app.listen(PORT, () => {
