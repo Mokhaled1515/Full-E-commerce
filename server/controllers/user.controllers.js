@@ -42,13 +42,24 @@ export async function registerUserController(req, res) {
 
     const VerifyEmailUrl = `${process.env.FRONTEND_URL}/verify-email?code=${save?._id}`
 
-    const verifyEmail = await sendEmail({
+    // const verifyEmail = await sendEmail({
+    //   sendTo: email,
+    //   subject: "Verify email from NOURY",
+    //   html: verifyEmailTamplatee({
+    //     name,
+    //     url: VerifyEmailUrl,
+    //   }),
+    // });
+
+    sendEmail({
       sendTo: email,
       subject: "Verify email from NOURY",
       html: verifyEmailTamplatee({
         name,
         url: VerifyEmailUrl,
       }),
+    }).catch((error) => {
+      console.error("Email Sending Failed:", error);
     });
 
     return res.json({
