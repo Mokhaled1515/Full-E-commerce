@@ -2,7 +2,7 @@
 
 import React from "react";
 import Banner from "../assets/NOURY Fresh Market Banner.png";
-import BannerMobile from "../assets/5939551_3075966.jpg";
+import BannerMobile from "../assets/Freshness, Quality, Best Prices.png";
 import { useSelector } from "react-redux";
 import { validURLConvert } from "../utils/ValidUrlConverter";
 import { useNavigate } from "react-router-dom";
