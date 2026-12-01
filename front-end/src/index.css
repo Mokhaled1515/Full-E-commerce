@@ -8,9 +8,6 @@
   --text-one: 'orange';
 }
 
-/* ================================
-   Global Language Direction
-================================ */
 
 html {
   scroll-behavior: smooth;
@@ -24,7 +21,6 @@ html[dir="ltr"] {
   direction: ltr;
 }
 
-/* Keep form controls aligned with the active language */
 html[dir="rtl"] input,
 html[dir="rtl"] textarea,
 html[dir="rtl"] select {
@@ -36,10 +32,6 @@ html[dir="ltr"] textarea,
 html[dir="ltr"] select {
   text-align: left;
 }
-
-/* ================================
-   Responsive Styles
-================================ */
 
 @media (min-width: 200px) and (max-width: 320px) {
   #search {
@@ -143,10 +135,6 @@ html[dir="ltr"] select {
   }
 }
 
-/* ================================
-   Body
-================================ */
-
 body {
   @apply bg-slate-200 text-neutral-800 scroll-smooth;
 
@@ -163,10 +151,6 @@ body {
   font-style: normal;
 }
 
-/* ================================
-   Scrollbars
-================================ */
-
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
@@ -176,7 +160,6 @@ body {
   @apply bg-gray-200;
 }
 
-/* Custom User Menu Scrollbar */
 
 .custom-menu-scrollbar {
   scrollbar-width: thin;
@@ -209,7 +192,6 @@ body {
   height: 0;
 }
 
-/* Dark Mode */
 
 .dark .custom-menu-scrollbar {
   scrollbar-color: #525252 transparent;

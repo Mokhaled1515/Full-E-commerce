@@ -57,6 +57,7 @@ export const getSubCategoryController = async (req,res) =>{
 }
 
 
+
 export const updateCategoryControllers = async (req,res) =>{
   try{
     const {_id,name,image,category} = req.body

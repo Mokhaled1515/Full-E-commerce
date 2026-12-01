@@ -18,7 +18,6 @@ const Search = () => {
   const [isSearchPage, setIsSearchPage] = useState(false);
   const [isMobile] = useMobile();
 
-  // Get search query safely
   const searchText = new URLSearchParams(location.search).get("q") || "";
 
   useEffect(() => {
@@ -87,7 +86,6 @@ const Search = () => {
         focus-within:border-amber-400
       "
     >
-      {/* Search / Back Button */}
       <div
         id="search-bar"
         className="shrink-0 h-full flex items-center"
@@ -130,7 +128,6 @@ const Search = () => {
         )}
       </div>
 
-      {/* Search Content */}
       <div
         id="search-bar2"
         className="flex-1 min-w-0 w-full h-full overflow-hidden"

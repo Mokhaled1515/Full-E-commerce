@@ -55,7 +55,6 @@ const CheakoutPage = () => {
 
   const selectedAddress = validAddresses[selectAddress];
 
-  // ================= VALIDATE CHECKOUT =================
   const validateCheckout = () => {
     if (!cartItemsList?.length) {
       toast.error(t("checkout.cartEmpty"));
@@ -71,7 +70,6 @@ const CheakoutPage = () => {
     return true;
   };
 
-  // ================= CASH ON DELIVERY =================
   const handleCashOnDeliverry = async () => {
     if (loading || !validateCheckout()) return;
 
@@ -116,7 +114,6 @@ const CheakoutPage = () => {
     }
   };
 
-  // ================= ONLINE PAYMENT =================
   const handleOnlinePayment = async () => {
     if (loading || !validateCheckout()) return;
 
@@ -175,7 +172,6 @@ const CheakoutPage = () => {
     >
       <div className="container mx-auto w-full max-w-7xl px-3 sm:px-5">
 
-        {/* ================= PAGE HEADER ================= */}
         <div className="mb-7">
           <div className="flex items-center gap-3">
             <span className="h-9 w-1.5 rounded-full bg-green-600 dark:bg-blue-500" />
@@ -194,7 +190,6 @@ const CheakoutPage = () => {
 
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-7">
 
-          {/* ================= ADDRESS SECTION ================= */}
           <div className="min-w-0">
             <div className="mb-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -213,7 +208,6 @@ const CheakoutPage = () => {
               </span>
             </div>
 
-            {/* Address List */}
             <div className="grid gap-3">
               {validAddresses.map((address, index) => {
                 const isSelected = selectAddress === index;
@@ -296,7 +290,6 @@ const CheakoutPage = () => {
               })}
             </div>
 
-            {/* Add Address */}
             <button
               type="button"
               onClick={() => setOpenAddress(true)}
@@ -318,7 +311,6 @@ const CheakoutPage = () => {
             </button>
           </div>
 
-          {/* ================= ORDER SUMMARY ================= */}
           <aside className="min-w-0 lg:sticky lg:top-24">
             <div
               className="
@@ -327,7 +319,6 @@ const CheakoutPage = () => {
                 dark:border-gray-800 dark:bg-neutral-900
               "
             >
-              {/* Summary Header */}
               <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-4 dark:border-gray-800 sm:px-5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-700 dark:bg-blue-500/10 dark:text-blue-400">
                   <FiShoppingBag size={19} />
@@ -344,9 +335,7 @@ const CheakoutPage = () => {
                 </div>
               </div>
 
-              {/* Summary Content */}
               <div className="p-4 sm:p-5">
-                {/* Items */}
                 <div className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-gray-50 p-3 dark:bg-neutral-800">
                   <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                     <FiPackage size={17} />
@@ -363,7 +352,6 @@ const CheakoutPage = () => {
                 </h3>
 
                 <div className="grid gap-3 text-sm">
-                  {/* Items Total */}
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-gray-500 dark:text-gray-400">
                       {t("checkout.itemsTotal")}
@@ -381,8 +369,6 @@ const CheakoutPage = () => {
                       </span>
                     </div>
                   </div>
-
-                  {/* Quantity */}
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-gray-500 dark:text-gray-400">
                       {t("checkout.quantityTotal")}
@@ -392,13 +378,10 @@ const CheakoutPage = () => {
                       {totalQty} {t("checkout.items")}
                     </span>
                   </div>
-
-                  {/* Delivery */}
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-gray-500 dark:text-gray-400">
                       {t("checkout.deliveryCharge")}
                     </span>
-
                     <span className="font-semibold text-green-600 dark:text-green-400">
                       {t("checkout.free")}
                     </span>
@@ -406,8 +389,6 @@ const CheakoutPage = () => {
                 </div>
 
                 <div className="my-4 border-t border-dashed border-gray-200 dark:border-gray-700" />
-
-                {/* Grand Total */}
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-bold text-gray-900 dark:text-white">
                     {t("checkout.grandTotal")}
@@ -417,10 +398,7 @@ const CheakoutPage = () => {
                     {DisplayPriceInRupees(totalPrice)}
                   </span>
                 </div>
-
-                {/* Payment Buttons */}
                 <div className="mt-6 grid gap-3">
-                  {/* Online Payment */}
                   <button
                     type="button"
                     onClick={handleOnlinePayment}
@@ -444,7 +422,6 @@ const CheakoutPage = () => {
                       : t("checkout.payOnline")}
                   </button>
 
-                  {/* Cash On Delivery */}
                   <button
                     type="button"
                     onClick={handleCashOnDeliverry}
@@ -467,7 +444,6 @@ const CheakoutPage = () => {
                   </button>
                 </div>
 
-                {/* Secure Checkout */}
                 <p className="mt-4 text-center text-[10px] text-gray-400">
                   {t("checkout.secureCheckout")}
                 </p>
@@ -477,7 +453,6 @@ const CheakoutPage = () => {
         </div>
       </div>
 
-      {/* ================= ADD ADDRESS MODAL ================= */}
       {openAddress && (
         <AddAdress close={() => setOpenAddress(false)} />
       )}

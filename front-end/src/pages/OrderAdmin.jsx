@@ -39,7 +39,6 @@ const OrderAdmin = () => {
     to: "",
   });
 
-  // Fetch Orders
   const fetchOrderData = async () => {
     try {
       setLoading(true);
@@ -64,7 +63,6 @@ const OrderAdmin = () => {
     fetchOrderData();
   }, []);
 
-  // Group Products By Order ID
   const groupedOrders = useMemo(() => {
     const ordersMap = new Map();
 
@@ -93,7 +91,6 @@ const OrderAdmin = () => {
     return Array.from(ordersMap.values());
   }, [orderData]);
 
-  // Date Helpers
   const startOfDay = (date) => {
     const result = new Date(date);
     result.setHours(0, 0, 0, 0);
@@ -106,7 +103,6 @@ const OrderAdmin = () => {
     return result;
   };
 
-  // Filter Orders
   const filteredOrders = useMemo(() => {
     const now = new Date();
 
@@ -207,7 +203,6 @@ const OrderAdmin = () => {
       );
   }, [groupedOrders, filter, customDate, search]);
 
-  // Statistics
   const statistics = useMemo(() => {
     const totalOrders = filteredOrders.length;
 
@@ -242,7 +237,6 @@ const OrderAdmin = () => {
     };
   }, [filteredOrders]);
 
-  // Date Formatting
   const formatDate = (date) => {
     if (!date) return "-";
 
@@ -256,7 +250,6 @@ const OrderAdmin = () => {
     );
   };
 
-  // Time Formatting
   const formatTime = (date) => {
     if (!date) return "-";
 
@@ -269,14 +262,12 @@ const OrderAdmin = () => {
     );
   };
 
-  // Currency Formatting
   const formatPrice = (price) => {
     return `${Number(price || 0).toLocaleString(
       isArabic ? "ar-EG" : "en-EG"
     )} ${t("orderAdmin.currency")}`;
   };
 
-  // Clear Filters
   const clearFilters = () => {
     setFilter("all");
     setSearch("");
@@ -334,7 +325,6 @@ const OrderAdmin = () => {
     >
       <div className="mx-auto w-full space-y-5">
 
-        {/* HEADER */}
         <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-blue-400">
@@ -366,7 +356,6 @@ const OrderAdmin = () => {
           </button>
         </div>
 
-        {/* STATISTICS */}
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           {statCards.map((item, index) => {
             const Icon = item.icon;
@@ -396,7 +385,6 @@ const OrderAdmin = () => {
           })}
         </div>
 
-        {/* FILTERS */}
         <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
           <div className="mb-4 flex items-center gap-2">
             <FiCalendar className="text-emerald-600 dark:text-cyan-600" size={19} />
@@ -443,7 +431,6 @@ const OrderAdmin = () => {
               </div>
             </div>
 
-            {/* CUSTOM DATE */}
             {filter === "custom" && (
               <div className="grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70 sm:grid-cols-2">
                 <div>
@@ -512,14 +499,12 @@ const OrderAdmin = () => {
           </div>
         </div>
 
-        {/* LOADING */}
         {loading && (
           <div className="rounded-2xl border border-slate-100 bg-white py-10 dark:border-slate-800 dark:bg-slate-900">
             <Loading />
           </div>
         )}
 
-        {/* EMPTY */}
         {!loading && filteredOrders.length === 0 && (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800">
@@ -545,14 +530,12 @@ const OrderAdmin = () => {
           </div>
         )}
 
-        {/* ORDERS */}
         {!loading &&
           filteredOrders.map((order) => (
             <div
               key={order.orderId}
               className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
-              {/* ORDER HEADER */}
               <div className="flex flex-col gap-4 bg-slate-50 p-4 dark:bg-slate-800/70 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -587,7 +570,6 @@ const OrderAdmin = () => {
                 </div>
               </div>
 
-              {/* CUSTOMER */}
               <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
                 <div className="mb-4 flex items-center gap-2">
                   <FiUser className="text-emerald-600" size={18} />
@@ -632,7 +614,6 @@ const OrderAdmin = () => {
                 </div>
               </div>
 
-              {/* PRODUCTS */}
               <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
@@ -695,7 +676,6 @@ const OrderAdmin = () => {
                 </div>
               </div>
 
-              {/* PAYMENT */}
               <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
                 <div className="flex flex-wrap gap-3">
                   <div className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:text-sm">
@@ -720,7 +700,6 @@ const OrderAdmin = () => {
                 </div>
               </div>
 
-              {/* DELIVERY */}
               {order.delivery_address && (
                 <div className="border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
                   <div className="mb-4 flex items-center gap-2">

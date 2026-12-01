@@ -8,7 +8,6 @@ const orderSchema = new mongoose.Schema(
       ref: "User",
     },
 
-    // Same orderId for all products in the same checkout
     orderId: {
       type: String,
       required: [true, "Provide orderId"],
@@ -25,7 +24,6 @@ const orderSchema = new mongoose.Schema(
       image: Array,
     },
 
-    // Quantity of this product
     quantity: {
       type: Number,
       default: 1,
@@ -46,19 +44,16 @@ const orderSchema = new mongoose.Schema(
       ref: "address",
     },
 
-    // Subtotal of the complete order
     subTotalAmt: {
       type: Number,
       default: 0,
     },
 
-    // Total of the complete order
     totalAmt: {
       type: Number,
       default: 0,
     },
 
-    // Total price of this specific product
     itemTotalAmt: {
       type: Number,
       default: 0,

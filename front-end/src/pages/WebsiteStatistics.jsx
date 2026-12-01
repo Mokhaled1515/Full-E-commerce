@@ -1,226 +1,4 @@
 
-// import React, { useState } from "react";
-// import { useTranslation } from "react-i18next";
-// import {
-//   HiOutlineUsers,
-//   HiOutlineEye,
-//   HiOutlineShoppingBag,
-//   HiOutlineCurrencyDollar,
-//   HiOutlineChartBar,
-//   HiOutlineStar,
-//   HiOutlineUserAdd,
-//   HiOutlineRefresh,
-// } from "react-icons/hi";
-
-// const WebsiteStatistics = () => {
-//   const { t, i18n } = useTranslation();
-//   const isArabic = i18n.language?.startsWith("ar");
-
-//   const [period, setPeriod] = useState("7days");
-
-//   const statistics = [
-//     {
-//       title: isArabic ? "زوار الموقع" : "Website Visitors",
-//       value: "0",
-//       subtitle: isArabic ? "إجمالي الزوار" : "Total visitors",
-//       icon: HiOutlineUsers,
-//       color: "text-blue-500",
-//       bg: "bg-blue-500/10",
-//     },
-//     {
-//       title: isArabic ? "مشاهدات الصفحات" : "Page Views",
-//       value: "0",
-//       subtitle: isArabic ? "إجمالي المشاهدات" : "Total page views",
-//       icon: HiOutlineEye,
-//       color: "text-purple-500",
-//       bg: "bg-purple-500/10",
-//     },
-//     {
-//       title: isArabic ? "إجمالي الطلبات" : "Total Orders",
-//       value: "0",
-//       subtitle: isArabic ? "كل الطلبات" : "All orders",
-//       icon: HiOutlineShoppingBag,
-//       color: "text-orange-500",
-//       bg: "bg-orange-500/10",
-//     },
-//     {
-//       title: isArabic ? "إجمالي الإيرادات" : "Total Revenue",
-//       value: "0 EGP",
-//       subtitle: isArabic ? "إجمالي المبيعات" : "Total sales",
-//       icon: HiOutlineCurrencyDollar,
-//       color: "text-green-500",
-//       bg: "bg-green-500/10",
-//     },
-//     {
-//       title: isArabic ? "العملاء الجدد" : "New Customers",
-//       value: "0",
-//       subtitle: isArabic ? "حسابات جديدة" : "New accounts",
-//       icon: HiOutlineUserAdd,
-//       color: "text-cyan-500",
-//       bg: "bg-cyan-500/10",
-//     },
-//     {
-//       title: isArabic ? "تقييم العملاء" : "Customer Rating",
-//       value: "—",
-//       subtitle: isArabic ? "لا توجد تقييمات بعد" : "No reviews yet",
-//       icon: HiOutlineStar,
-//       color: "text-yellow-500",
-//       bg: "bg-yellow-500/10",
-//     },
-//   ];
-
-//   return (
-//     <section
-//       dir={isArabic ? "rtl" : "ltr"}
-//       className="w-full space-y-6"
-//     >
-//       {/* Header */}
-//       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-//         <div>
-//           <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
-//             {isArabic ? "إحصائيات الموقع" : "Website Statistics"}
-//           </h1>
-
-//           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-//             {isArabic
-//               ? "تابع أداء موقعك وحركة الزوار والمبيعات"
-//               : "Monitor your website traffic, performance and sales"}
-//           </p>
-//         </div>
-
-//         <button
-//           onClick={() => window.location.reload()}
-//           className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-neutral-700 px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-neutral-700 transition"
-//         >
-//           <HiOutlineRefresh size={18} />
-//           {isArabic ? "تحديث" : "Refresh"}
-//         </button>
-//       </div>
-
-//       {/* Period Filter */}
-//       <div className="flex flex-wrap gap-2">
-//         {[
-//           { value: "today", ar: "اليوم", en: "Today" },
-//           { value: "7days", ar: "7 أيام", en: "7 Days" },
-//           { value: "30days", ar: "30 يوم", en: "30 Days" },
-//           { value: "year", ar: "السنة", en: "This Year" },
-//         ].map((item) => (
-//           <button
-//             key={item.value}
-//             onClick={() => setPeriod(item.value)}
-//             className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
-//               period === item.value
-//                 ? "bg-green-600 text-white"
-//                 : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-neutral-700 dark:text-gray-300 dark:hover:bg-neutral-600"
-//             }`}
-//           >
-//             {isArabic ? item.ar : item.en}
-//           </button>
-//         ))}
-//       </div>
-
-//       {/* Statistics Cards */}
-//       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-//         {statistics.map((item, index) => {
-//           const Icon = item.icon;
-
-//           return (
-//             <div
-//               key={index}
-//               className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800"
-//             >
-//               <div className="flex items-center justify-between gap-3">
-//                 <div>
-//                   <p className="text-sm text-gray-500 dark:text-gray-400">
-//                     {item.title}
-//                   </p>
-
-//                   <h2 className="mt-2 text-2xl font-bold text-gray-800 dark:text-white">
-//                     {item.value}
-//                   </h2>
-
-//                   <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
-//                     {item.subtitle}
-//                   </p>
-//                 </div>
-
-//                 <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${item.bg} ${item.color}`}>
-//                   <Icon size={25} />
-//                 </div>
-//               </div>
-//             </div>
-//           );
-//         })}
-//       </div>
-
-//       {/* Visitors Chart Placeholder */}
-//       <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
-//         <div className="flex items-center gap-3 mb-5">
-//           <HiOutlineChartBar className="text-green-600" size={24} />
-
-//           <div>
-//             <h2 className="font-bold text-gray-800 dark:text-white">
-//               {isArabic ? "تحليل زيارات الموقع" : "Website Traffic"}
-//             </h2>
-
-//             <p className="text-xs text-gray-400 mt-1">
-//               {isArabic
-//                 ? "عدد الزوار ومشاهدات الصفحات"
-//                 : "Visitors and page views"}
-//             </p>
-//           </div>
-//         </div>
-
-//         <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-dashed border-gray-200 dark:border-neutral-600">
-//           <div className="text-center">
-//             <HiOutlineChartBar className="mx-auto text-gray-300 dark:text-gray-600" size={45} />
-
-//             <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
-//               {isArabic
-//                 ? "سيتم عرض الرسم البياني بعد ربط بيانات الزيارات"
-//                 : "Traffic chart will appear after connecting analytics data"}
-//             </p>
-//           </div>
-//         </div>
-//       </div>
-
-//       {/* More Analytics */}
-//       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-//         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
-//           <h2 className="font-bold text-gray-800 dark:text-white mb-4">
-//             {isArabic ? "مصادر الزيارات" : "Traffic Sources"}
-//           </h2>
-
-//           <p className="text-sm text-gray-400">
-//             {isArabic
-//               ? "سيتم تحليل مصادر دخول الزوار بعد ربط نظام التتبع"
-//               : "Traffic sources will appear after tracking is connected"}
-//           </p>
-//         </div>
-
-//         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
-//           <h2 className="font-bold text-gray-800 dark:text-white mb-4">
-//             {isArabic ? "رضا العملاء" : "Customer Satisfaction"}
-//           </h2>
-
-//           <p className="text-sm text-gray-400">
-//             {isArabic
-//               ? "سيتم عرض تقييمات العملاء بعد إنشاء نظام التقييم"
-//               : "Customer ratings will appear after the review system is created"}
-//           </p>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default WebsiteStatistics;
-
-
-
-
-
-
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -419,7 +197,6 @@ const WebsiteStatistics = () => {
       dir={isArabic ? "rtl" : "ltr"}
       className="w-full space-y-6"
     >
-      {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
@@ -445,7 +222,6 @@ const WebsiteStatistics = () => {
         </button>
       </div>
 
-      {/* Period Filter */}
       <div className="flex flex-wrap gap-2">
         {[
           { value: "today", label: text.today },
@@ -468,7 +244,6 @@ const WebsiteStatistics = () => {
         ))}
       </div>
 
-      {/* Error */}
       {error && (
         <div className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950/20 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-sm text-red-600 dark:text-red-400">
@@ -486,7 +261,6 @@ const WebsiteStatistics = () => {
         </div>
       )}
 
-      {/* Loading */}
       {loading && !statistics && (
         <div className="flex min-h-[250px] items-center justify-center rounded-2xl border border-gray-100 bg-white dark:border-neutral-700 dark:bg-neutral-800">
           <div className="text-center">
@@ -498,7 +272,6 @@ const WebsiteStatistics = () => {
         </div>
       )}
 
-      {/* Statistics */}
       {statistics && (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -536,7 +309,6 @@ const WebsiteStatistics = () => {
             })}
           </div>
 
-          {/* Traffic Chart */}
           <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
             <div className="mb-5 flex items-center gap-3">
               <HiOutlineChartBar className="text-green-600" size={25} />
@@ -620,7 +392,6 @@ const WebsiteStatistics = () => {
             )}
           </div>
 
-          {/* Orders and Products */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {/* Top Products */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
@@ -658,7 +429,6 @@ const WebsiteStatistics = () => {
               )}
             </div>
 
-            {/* Cash on Delivery */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
               <h2 className="mb-5 font-bold text-gray-800 dark:text-white">
                 {text.cod}
@@ -688,7 +458,6 @@ const WebsiteStatistics = () => {
             </div>
           </div>
 
-          {/* Customer Satisfaction */}
           <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
             <h2 className="mb-3 font-bold text-gray-800 dark:text-white">
               {text.satisfaction}

@@ -32,17 +32,6 @@ const DisplayCartItem = ({ close }) => {
     }
   };
 
-  // const redirectToCheckoutPage = () => {
-  //   if (user?._id) {
-  //     navigate("/cheakout");
-  //     handleClose();
-  //     return;
-  //   }
-
-  //   toast(t("cart.pleaseLogin"));
-  // };
-
-
 
 const redirectToCheckoutPage = () => {
   if (!user?._id) {
@@ -50,10 +39,8 @@ const redirectToCheckoutPage = () => {
     return;
   }
 
-  // اقفل السلة بدون الرجوع للصفحة الرئيسية
   close?.();
 
-  // انتقل إلى صفحة الدفع
   navigate("/cheakout");
 };
 
@@ -106,11 +93,9 @@ const redirectToCheckoutPage = () => {
           </button>
         </div>
 
-        {/* Cart Content */}
         <div className="flex-1 min-h-0 bg-gray-50 dark:bg-neutral-900 p-3 flex flex-col gap-3 overflow-y-auto">
           {hasItems ? (
             <>
-              {/* Savings */}
               <div className="flex items-center justify-between gap-3 px-4 py-3 bg-green-50 border border-green-100 dark:bg-blue-500/10 dark:border-blue-500/20 rounded-xl text-green-700 dark:text-blue-300">
                 <p className="text-sm font-medium">
                   {t("cart.totalSavings")}
@@ -123,7 +108,6 @@ const redirectToCheckoutPage = () => {
                 </p>
               </div>
 
-              {/* Cart Products */}
               <div className="bg-white dark:bg-neutral-950 rounded-xl border border-gray-100 dark:border-neutral-800 p-3 grid gap-4">
                 {cartItem.map((item) => {
                   const product = item?.productId;
@@ -135,7 +119,6 @@ const redirectToCheckoutPage = () => {
                       key={item?._id + "cartItemDisplay"}
                       className="flex items-center gap-3 w-full"
                     >
-                      {/* Product Image */}
                       <div className="w-[68px] h-[68px] min-w-[68px] rounded-xl bg-gray-50 dark:bg-neutral-800 border border-gray-100 dark:border-neutral-700 overflow-hidden">
                         <img
                           src={product?.image?.[0]}
@@ -144,7 +127,6 @@ const redirectToCheckoutPage = () => {
                         />
                       </div>
 
-                      {/* Product Details */}
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 line-clamp-2">
                           {getProductName(product)}
@@ -164,7 +146,6 @@ const redirectToCheckoutPage = () => {
                         </p>
                       </div>
 
-                      {/* Quantity */}
                       <div className="shrink-0">
                         <AddToCartButton data={product} />
                       </div>
@@ -173,7 +154,6 @@ const redirectToCheckoutPage = () => {
                 })}
               </div>
 
-              {/* Bill Details */}
               <div className="bg-white dark:bg-neutral-950 border border-gray-100 dark:border-neutral-800 rounded-xl p-4">
                 <h3 className="font-bold text-sm text-gray-800 dark:text-white mb-4">
                   {t("cart.billDetails")}
@@ -230,7 +210,6 @@ const redirectToCheckoutPage = () => {
               </div>
             </>
           ) : (
-            /* Empty Cart */
             <div className="flex-1 min-h-[350px] bg-white dark:bg-neutral-950 border border-gray-100 dark:border-neutral-800 rounded-xl flex flex-col justify-center items-center p-6 text-center">
               <img
                 src={imageEmpty}
@@ -260,7 +239,6 @@ const redirectToCheckoutPage = () => {
           )}
         </div>
 
-        {/* Checkout Footer */}
         {hasItems && (
           <div className="p-3 bg-white dark:bg-neutral-950 border-t border-gray-100 dark:border-neutral-800 shrink-0">
             <div className="bg-green-700 hover:bg-green-800 dark:bg-blue-700 dark:hover:bg-blue-800 text-white px-4 py-3.5 rounded-xl flex items-center justify-between gap-4 transition-colors shadow-sm">

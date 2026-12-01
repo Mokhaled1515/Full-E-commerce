@@ -46,7 +46,6 @@ const CartProduct = ({ data }) => {
         dark:hover:border-blue-700
       "
     >
-      {/* Product Image */}
       <div
         className="
           relative flex h-32 w-full
@@ -97,7 +96,6 @@ const CartProduct = ({ data }) => {
         )}
       </div>
 
-      {/* Product Date */}
       <div className="mt-3 flex min-w-0 items-center">
         <span
           className="
@@ -142,14 +140,12 @@ const CartProduct = ({ data }) => {
         </h3>
       </div>
 
-      {/* Product Unit */}
       <div className="mt-2 min-w-0 px-1">
         <span className="text-xs text-gray-500 dark:text-gray-400">
           {data.unit}
         </span>
       </div>
 
-      {/* Price + Cart Action */}
       <div
         className="
           mt-3 flex min-w-0 w-full

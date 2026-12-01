@@ -115,14 +115,11 @@ const Login = () => {
     >
       <div className="mx-auto w-full max-w-[460px]">
 
-        {/* LOGIN CARD */}
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white px-5 py-7 shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 sm:px-8 sm:py-9">
 
-          {/* DECORATIVE BACKGROUND */}
           <div className="pointer-events-none absolute -right-24 -top-24 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-48 w-48 rounded-full bg-emerald-500/10 blur-3xl" />
 
-          {/* HEADING */}
           <div className="relative mb-8 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-cyan-500/10 dark:text-cyan-400">
               <FiLogIn size={28} />
@@ -142,12 +139,10 @@ const Login = () => {
             <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-emerald-600 dark:bg-blue-400" />
           </div>
 
-          {/* FORM */}
           <form
             className="relative grid gap-5"
             onSubmit={handleSubmit}
           >
-            {/* EMAIL */}
             <div className="grid gap-2">
               <label
                 htmlFor="email"
@@ -177,7 +172,6 @@ const Login = () => {
               </div>
             </div>
 
-            {/* PASSWORD */}
             <div className="grid gap-2">
               <label
                 htmlFor="password"
@@ -224,7 +218,6 @@ const Login = () => {
                 </button>
               </div>
 
-              {/* FORGOT PASSWORD */}
               <Link
                 to="/forgot-password"
                 className="mt-1 w-fit text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-600 dark:text-cyan-400 dark:hover:text-cyan-600"
@@ -233,7 +226,6 @@ const Login = () => {
               </Link>
             </div>
 
-            {/* LOGIN BUTTON */}
             <button
               type="submit"
               disabled={!validValue || loading}
@@ -257,7 +249,6 @@ const Login = () => {
             </button>
           </form>
 
-          {/* REGISTER LINK */}
           <div className="relative mt-7 border-t border-slate-100 pt-6 text-center dark:border-slate-800">
             <p className="text-sm text-slate-600 dark:text-slate-400">
               {t("login.noAccount")}{" "}
@@ -271,7 +262,6 @@ const Login = () => {
           </div>
         </div>
 
-        {/* FOOTER */}
         <p className="mt-5 text-center text-xs text-slate-400 dark:text-slate-500">
           {t("login.footer")}
         </p>

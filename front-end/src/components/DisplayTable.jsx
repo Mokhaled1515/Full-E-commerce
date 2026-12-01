@@ -28,7 +28,6 @@ const DisplayTable = ({ data, column }) => {
           {table.getHeaderGroups().map(headerGroup => (
             <tr key={headerGroup.id}>
 
-              {/* <th>Sr.No</th> */}
               <th>{t('table.srNo')}</th>
 
               {headerGroup.headers.map(header => (

@@ -11,10 +11,8 @@ import {
 
 const analyticsRouter = Router();
 
-// تسجيل الزيارات متاح للزوار
 analyticsRouter.post("/track", trackPageViewController);
 
-// قراءة الإحصائيات للأدمن فقط
 analyticsRouter.get(
   "/overview",
   auth,

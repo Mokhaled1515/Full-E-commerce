@@ -37,7 +37,6 @@ const Address = () => {
 
   const { fetchAddress } = useGlobalContext();
 
-  // Delete Address
   const handleDisableAddress = async (id) => {
     try {
       setDeletingId(id);
@@ -76,7 +75,6 @@ const Address = () => {
     >
       <div className="mx-auto w-full space-y-5">
 
-        {/* HEADER */}
         <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-cyan-500/10 dark:text-cyan-400">
@@ -103,7 +101,6 @@ const Address = () => {
           </button>
         </div>
 
-        {/* ADDRESS COUNT */}
         <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2">
             <FiHome className="text-emerald-600 dark:text-blue-600" size={18} />
@@ -118,7 +115,6 @@ const Address = () => {
           </span>
         </div>
 
-        {/* ADDRESS LIST */}
         {activeAddresses.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {activeAddresses.map((address, index) => (
@@ -126,12 +122,10 @@ const Address = () => {
                 key={address._id || `address-${index}`}
                 className="group relative overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:border-emerald-200 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-500/30"
               >
-                {/* TOP ACCENT */}
                 <div className="h-1 bg-emerald-500 dark:bg-cyan-500" />
 
                 <div className="p-4 sm:p-5">
 
-                  {/* CARD HEADER */}
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-blue-500/10 dark:text-blue-400">
@@ -159,7 +153,6 @@ const Address = () => {
 
                   </div>
 
-                  {/* ADDRESS DETAILS */}
                   <div className="space-y-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
 
                     <div className="flex items-start gap-2.5">
@@ -267,7 +260,6 @@ const Address = () => {
                     </div>
                   </div>
 
-                  {/* ACTIONS */}
                   <div className="mt-4 flex gap-2">
                     <button
                       onClick={() => {
@@ -296,7 +288,6 @@ const Address = () => {
             ))}
           </div>
         ) : (
-          /* EMPTY STATE */
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
               <FiMapPin size={30} />
@@ -320,14 +311,12 @@ const Address = () => {
           </div>
         )}
 
-        {/* ADD ADDRESS MODAL */}
         {openAddress && (
           <AddAdress
             close={() => setOpenAddress(false)}
           />
         )}
 
-        {/* EDIT ADDRESS MODAL */}
         {openEdit && (
           <EditAddressDetails
             data={editData}

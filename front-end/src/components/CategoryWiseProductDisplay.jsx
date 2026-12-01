@@ -57,7 +57,6 @@ const CategoryWiseProductDisplay = ({ id, name }) => {
     }
   }, [id]);
 
-  // Scroll Products
   const handleScrollRight = () => {
     if (containerRef.current) {
       containerRef.current.scrollBy({
@@ -76,7 +75,6 @@ const CategoryWiseProductDisplay = ({ id, name }) => {
     }
   };
 
-  // Generate Category URL
   const generateRedirectURL = () => {
     const subcategory = subCategoryData.find((sub) =>
       sub.category.some((c) => c._id === id)
@@ -92,7 +90,6 @@ const CategoryWiseProductDisplay = ({ id, name }) => {
     return `/${categorySlug}-${id}/${subcategorySlug}-${subcategoryId}`;
   };
 
-  // See All Handler
   const handleSeeAll = (e) => {
     if (loading) {
       e.preventDefault();
@@ -126,7 +123,6 @@ const CategoryWiseProductDisplay = ({ id, name }) => {
       dir={isArabic ? "rtl" : "ltr"}
     >
 
-      {/* Section Header */}
       <div className="container mx-auto px-3 sm:px-4 mb-3 sm:mb-4">
         <div className="flex items-center justify-between gap-3">
 
@@ -160,7 +156,6 @@ const CategoryWiseProductDisplay = ({ id, name }) => {
         </div>
       </div>
 
-      {/* Products Slider */}
       <div className="relative flex items-center group">
 
         <div
@@ -181,7 +176,6 @@ const CategoryWiseProductDisplay = ({ id, name }) => {
               ))}
         </div>
 
-        {/* Slider Navigation */}
         <div className="hidden lg:flex absolute inset-x-0 justify-between items-center px-2 pointer-events-none">
 
           <button

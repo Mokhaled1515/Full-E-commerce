@@ -130,7 +130,6 @@ const AddAddress = ({ close }) => {
           </button>
         </div>
 
-        {/* Form */}
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="grid grid-cols-1 gap-4 sm:grid-cols-2"
@@ -198,7 +197,6 @@ const AddAddress = ({ close }) => {
             inputDir="ltr"
           />
 
-          {/* Actions */}
           <div className="mt-3 flex flex-col-reverse gap-3 border-t border-gray-100 pt-5 sm:col-span-2 sm:flex-row dark:border-gray-700">
             <button
               type="button"

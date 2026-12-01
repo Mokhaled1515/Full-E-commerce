@@ -180,7 +180,7 @@ export async function logOutControllers(req, res) {
       secure: true,
       sameSite: "None"
     }
-    
+
     res.clearCookie("accesstoken", cookiesOptionn);
     res.clearCookie("refreshTooken", cookiesOptionn)
     const removeRefreshToken = await UserModel.findByIdAndUpdate(userid, {
@@ -433,7 +433,6 @@ export async function refreshTokenn(req, res) {
         success: false,
       });
     }
-    // const userId = verifyToken?._id;
     const userId = verifyToken?.id;
     const newAccessToken = await newgenerateAccess(userId);
     const cookieOptionn = {

@@ -61,7 +61,6 @@ const ConfirmBox = ({ cancel, confirm, close }) => {
         onClick={(e) => e.stopPropagation()}
         className="bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-700 text-gray-800 dark:text-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
       >
-        {/* Header */}
         <div className="flex items-center justify-between gap-3 p-5 border-b border-gray-100 dark:border-neutral-800">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 shrink-0 rounded-xl bg-red-50 dark:bg-red-500/10 flex items-center justify-center">
@@ -96,7 +95,6 @@ const ConfirmBox = ({ cancel, confirm, close }) => {
           </button>
         </div>
 
-        {/* Body */}
         <div className="p-5">
           <div className="flex items-start gap-3">
             <div className="mt-0.5 shrink-0">
@@ -118,7 +116,6 @@ const ConfirmBox = ({ cancel, confirm, close }) => {
           </div>
         </div>
 
-        {/* Footer */}
         <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 p-5 pt-2">
           <button
             type="button"

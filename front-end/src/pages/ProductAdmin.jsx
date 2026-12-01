@@ -49,7 +49,6 @@ const ProductAdmin = () => {
     }
   };
 
-  // Fetch products when the page or search term changes.
   useEffect(() => {
     const timeout = setTimeout(() => {
       fetchProductData();
@@ -85,7 +84,6 @@ const ProductAdmin = () => {
       dir={isArabic ? "rtl" : "ltr"}
       className="min-h-screen space-y-5 bg-gray-50 p-3 text-gray-800 transition-colors duration-300 sm:p-5 dark:bg-neutral-950 dark:text-gray-100"
     >
-      {/* Page Header */}
       <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex flex-col justify-between gap-5 p-5 sm:p-6 lg:flex-row lg:items-center">
           <div className="flex items-center gap-4">
@@ -105,7 +103,6 @@ const ProductAdmin = () => {
             </div>
           </div>
 
-          {/* Search */}
           <div className="w-full lg:max-w-md">
             <div className="group flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition-all focus-within:border-green-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-green-500/10 dark:border-neutral-700 dark:bg-neutral-800 dark:focus-within:border-blue-500 dark:focus-within:bg-neutral-800 dark:focus-within:ring-blue-500/10">
               <IoIosSearch
@@ -135,7 +132,6 @@ const ProductAdmin = () => {
           </div>
         </div>
 
-        {/* Header Bottom */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/70 px-5 py-3 dark:border-neutral-800 dark:bg-neutral-800/30 sm:px-6">
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
             <span className="h-2 w-2 rounded-full bg-green-500 dark:bg-blue-500" />
@@ -154,7 +150,6 @@ const ProductAdmin = () => {
         </div>
       </div>
 
-      {/* Products Section */}
       <div className="rounded-2xl border border-gray-100 bg-white p-3 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-5">
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
@@ -226,7 +221,6 @@ const ProductAdmin = () => {
           </div>
         )}
 
-        {/* Pagination */}
         <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-gray-100 pt-5 dark:border-neutral-800 sm:flex-row">
           <p className="text-xs text-gray-500 dark:text-gray-400">
             {t("productAdmin.pageInfo", {

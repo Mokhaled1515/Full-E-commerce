@@ -92,7 +92,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
     }
   };
 
-  // Remove Selected Category
   const handleRemoveCategorySelected = (categoryId) => {
     setSubcategoryData((prev) => ({
       ...prev,
@@ -102,7 +101,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
     }));
   };
 
-  // Select Category
   const handleSelectCategory = (e) => {
     const value = e.target.value;
 
@@ -130,7 +128,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
     e.target.value = "";
   };
 
-  // Submit
   const handleSubmitSubcategory = async (e) => {
     e.preventDefault();
 
@@ -192,21 +189,15 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
     <section
       dir={isArabic ? "rtl" : "ltr"}
       className="
-  fixed inset-0 z-[9999]
-  flex items-center justify-center
-  overflow-hidden bg-black/60
-  p-2 backdrop-blur-sm sm:p-4
+      fixed inset-0 z-[9999]
+      flex items-center justify-center
+      overflow-hidden bg-black/60
+      p-2 backdrop-blur-sm sm:p-4
 "
-      // className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-5"
       onClick={handleClose}
     >
       <div
-        // className="
-        //   relative flex max-h-[92vh] w-full max-w-2xl flex-col
-        //   overflow-hidden rounded-2xl border border-gray-100
-        //   bg-white shadow-2xl dark:border-neutral-800
-        //   dark:bg-neutral-900
-        // "
+
         className="
                   relative flex w-full min-w-0 max-w-2xl
                   flex-col overflow-hidden rounded-2xl
@@ -220,7 +211,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
         data-aos-duration="300"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-100 bg-white px-5 py-4 dark:border-neutral-800 dark:bg-neutral-900 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 dark:bg-blue-500/10 dark:text-blue-400">
@@ -250,14 +240,12 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
           </button>
         </div>
 
-        {/* Form Content */}
         <form
           onSubmit={handleSubmitSubcategory}
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
         >
           <div className="grid gap-5 p-5 sm:p-6">
 
-            {/* Name */}
             <div className="grid gap-2">
               <label
                 htmlFor="subcategoryName"
@@ -288,15 +276,12 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
               />
             </div>
 
-            {/* Image Upload */}
             <div className="grid gap-2">
               <label className="text-sm font-semibold text-gray-700 dark:text-gray-200">
                 {t("uploadSubCategory.image")}
               </label>
 
               <div className="flex flex-col items-center gap-4 sm:flex-row">
-
-                {/* Image Preview */}
                 <div className="relative flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50 sm:w-36 dark:border-neutral-700 dark:bg-neutral-800">
                   {imageLoading ? (
                     <div className="flex flex-col items-center gap-2">
@@ -338,8 +323,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
                     </div>
                   )}
                 </div>
-
-                {/* Upload Button */}
                 <div className="w-full flex-1">
                   <label
                     htmlFor="uploadSubCategoryImage"
@@ -380,7 +363,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
               </div>
             </div>
 
-            {/* Select Category */}
             <div className="grid gap-2">
               <label
                 htmlFor="categorySelect"
@@ -391,7 +373,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
 
               <div className="space-y-3 rounded-xl border border-gray-200 bg-gray-50/50 p-3 dark:border-neutral-700 dark:bg-neutral-800/50">
 
-                {/* Selected Categories */}
                 {subcategoryData.category.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {subcategoryData.category.map((cat) => (
@@ -468,7 +449,6 @@ const UploadSubCategoryModel = ({ close, fetchData }) => {
             </div>
           </div>
 
-          {/* Footer */}
           <div className="flex shrink-0 flex-col-reverse items-center justify-end gap-3 border-t border-gray-100 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:flex-row sm:px-6">
             <button
               type="button"

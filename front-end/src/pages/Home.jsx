@@ -28,7 +28,6 @@ const Home = () => {
 
   const isArabic = i18n.language.startsWith("ar");
 
-  // Get category name according to selected language
   const getCategoryName = (category) => {
     if (isArabic) {
       return category?.nameAr || category?.name;
@@ -68,7 +67,6 @@ const Home = () => {
       className="bg-gray-100 dark:bg-gray-950"
       dir={isArabic ? "rtl" : "ltr"}
     >
-      {/* Banner */}
       <div className="w-full">
         <div
           className={`w-full min-h-48 bg-blue-200 ${
@@ -89,7 +87,6 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Categories */}
       <div
         className="
           container
@@ -178,7 +175,6 @@ const Home = () => {
                     />
                   </div>
 
-                  {/* Category Name */}
                   <p
                     className="
                       w-full
@@ -203,7 +199,6 @@ const Home = () => {
             })}
       </div>
 
-      {/* Category Products */}
       {categoryData.map((c) => (
         <CategoryWiseProductDisplay
           key={c?._id + "CategoryWiseProduct"}

@@ -29,7 +29,6 @@ const AddFieldComponent = ({ close, value, onChange, submit }) => {
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl dark:border-neutral-800 dark:bg-neutral-900"
       >
-        {/* Header */}
         <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4 dark:border-neutral-800">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 dark:bg-blue-500/10 dark:text-blue-400">
@@ -57,7 +56,6 @@ const AddFieldComponent = ({ close, value, onChange, submit }) => {
           </button>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-5">
           <div className="grid gap-2">
             <label
@@ -82,7 +80,6 @@ const AddFieldComponent = ({ close, value, onChange, submit }) => {
             </p>
           </div>
 
-          {/* Actions */}
           <div className="mt-6 flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-4 sm:flex-row dark:border-neutral-800">
             <button
               type="button"

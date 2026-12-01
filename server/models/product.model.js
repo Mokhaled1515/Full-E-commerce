@@ -54,8 +54,7 @@ const productSchema = new mongoose.Schema({
 
 
 productSchema.index(
-    { name: "text", description: "text" },
-    { weights: { name: 10, description: 5 } } // تخصيص أولوية البحث
+    { name: "text", description: "text" }, { weights: { name: 10, description: 5 } }
 );
 
 

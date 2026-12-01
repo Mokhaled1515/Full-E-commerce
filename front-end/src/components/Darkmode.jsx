@@ -1,8 +1,6 @@
-
 import React, { useEffect, useState } from "react";
-import { FaSun, FaMoon } from "react-icons/fa"; // استيراد الأيقونات
+import { FaSun, FaMoon } from "react-icons/fa";
 import { IoSunnySharp } from "react-icons/io5";
-
 const DarkMode = () => {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("theme") || "light";

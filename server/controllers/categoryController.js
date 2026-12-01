@@ -111,14 +111,6 @@ export const deleteCategoryController = async (req,res) =>{
     })
   }
 
-//  if(cheakSubCategory == 0 || cheakProduct == 0) {
-//     return res.json({
-//       message: "Category Deleted Succefully",
-//       error: false,
-//       succuss: true
-
-//     })
-//   }
 
 
   const deleteCategory = await CategoryModel.deleteOne({ _id: _id})

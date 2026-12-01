@@ -16,7 +16,6 @@ const MyOrders = () => {
       dir={isArabic ? "rtl" : "ltr"}
       className="min-h-screen space-y-5 bg-gray-50 p-3 transition-colors duration-300 sm:p-5 dark:bg-neutral-950"
     >
-      {/* Header */}
       <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex items-center gap-4 p-5 sm:p-6">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-green-600 dark:bg-blue-500/10 dark:text-blue-400">
@@ -46,7 +45,6 @@ const MyOrders = () => {
         </div>
       </div>
 
-      {/* Orders */}
       {orders.length === 0 ? (
         <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white py-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
           <NoData />
@@ -62,7 +60,6 @@ const MyOrders = () => {
                 key={order._id || `${order.orderId}-${index}`}
                 className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:border-green-200 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-blue-500/30"
               >
-                {/* Order Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gray-50/70 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-800/30 sm:px-5">
                   <div className="flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-50 text-green-600 dark:bg-blue-500/10 dark:text-blue-400">
@@ -85,7 +82,6 @@ const MyOrders = () => {
                   </span>
                 </div>
 
-                {/* Product Details */}
                 <div className="flex items-center gap-4 p-4 sm:p-5">
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-gray-50 p-1 dark:border-neutral-700 dark:bg-neutral-800 sm:h-24 sm:w-24">
                     {productImage ? (

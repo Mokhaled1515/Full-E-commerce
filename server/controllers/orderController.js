@@ -11,7 +11,6 @@ export async function CashOnDeliveryOrderController(req, res) {
 
     const { list_items, totalAmt, addressId, subTotalAmt } = req.body;
 
-    // One Order ID for the entire checkout
     const orderId = `ORD-${new mongoose.Types.ObjectId()}`;
 
     const payload = list_items.map((el) => {
@@ -27,7 +26,6 @@ export async function CashOnDeliveryOrderController(req, res) {
       return {
         userId,
 
-        // Same orderId for all products
         orderId,
 
         productId: el.productId._id,
@@ -47,17 +45,14 @@ export async function CashOnDeliveryOrderController(req, res) {
 
         subTotalAmt,
 
-        // Total of the complete order
         totalAmt,
 
-        // Total of this specific product
         itemTotalAmt,
       };
     });
 
     const generatedOrder = await OrderModel.insertMany(payload);
 
-    // Remove products from cart
     await CartProductModel.deleteMany({
       userId,
     });
@@ -89,10 +84,9 @@ export const pricewithDiscount = (price, dis = 1) => {
   const actualPrice = Number(price) - Number(discountAmount);
   return actualPrice;
 };
-
 export async function paymentController(req, res) {
   try {
-    const userId = req.userId; // auth middleware
+    const userId = req.userId;
     const { list_items, totalAmt, addressId, subTotalAmt } = req.body;
     const user = await UserModel.findById(userId);
 
@@ -156,7 +150,6 @@ const getOrderProductItems = async ({
 }) => {
   const productList = [];
 
-  // One order ID for the entire checkout
   const orderId = `ORD-${new mongoose.Types.ObjectId()}`;
 
   if (lineItems?.data?.length) {
@@ -185,13 +178,10 @@ const getOrderProductItems = async ({
 
         delivery_address: addressId,
 
-        // Full checkout subtotal
         subTotalAmt,
 
-        // Full checkout total
         totalAmt,
 
-        // This product's total
         itemTotalAmt,
       });
     }
@@ -200,19 +190,9 @@ const getOrderProductItems = async ({
   return productList;
 };
 
-// export async function webhookStripe(request, response) {
-//   const event = request.body;
-
-//   console.log("Stripe event:", event.type);
-
-//   try {
-//     switch (event.type) {
-
-
 export async function webhookStripe(request, response) {
   let event;
 
-  // Verify Stripe webhook signature
   try {
     const signature = request.headers["stripe-signature"];
 
@@ -249,7 +229,6 @@ export async function webhookStripe(request, response) {
           paymentId: session.payment_intent,
           payment_status: session.payment_status,
 
-          // Full checkout values
           totalAmt: Number(session.amount_total || 0) / 100,
           subTotalAmt: Number(session.amount_subtotal || 0) / 100,
         });

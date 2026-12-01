@@ -43,7 +43,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
     return category?.nameEn || category?.name || "";
   };
 
-  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -53,7 +52,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
     }));
   };
 
-  // Upload image
   const handleUploadSubcategoryImage = async (e) => {
     const file = e.target.files?.[0];
 
@@ -84,7 +82,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
     }
   };
 
-  // Add category
   const handleAddCategory = (e) => {
     const categoryId = e.target.value;
 
@@ -114,7 +111,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
     e.target.value = "";
   };
 
-  // Remove category
   const handleRemoveCategorySelected = (categoryId) => {
     setsubcategoryData((prev) => ({
       ...prev,
@@ -124,7 +120,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
     }));
   };
 
-  // Update subcategory
   const handleSubmitSubcategory = async (e) => {
     e.preventDefault();
 
@@ -193,7 +188,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
     >
       <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-neutral-900 shadow-2xl border border-gray-100 dark:border-neutral-700">
 
-        {/* Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 sm:px-7 py-4 border-b border-gray-100 dark:border-neutral-800 bg-white dark:bg-neutral-900">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center bg-green-50 text-green-600 dark:bg-blue-500/10 dark:text-blue-400">
@@ -221,12 +215,10 @@ const EditSubCategory = ({ close, data, fetchData }) => {
           </button>
         </div>
 
-        {/* Form */}
         <form
           onSubmit={handleSubmitSubcategory}
           className="p-5 sm:p-7 grid gap-6"
         >
-          {/* Name */}
           <div className="grid gap-2">
             <label
               htmlFor="subcategoryName"
@@ -246,14 +238,12 @@ const EditSubCategory = ({ close, data, fetchData }) => {
             />
           </div>
 
-          {/* Image */}
           <div className="grid gap-2">
             <label className="text-sm font-semibold text-gray-700 dark:text-gray-200">
               {t("editSubCategory.image")}
             </label>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl border border-gray-200 dark:border-neutral-700 bg-gray-50/70 dark:bg-neutral-800/50">
-              {/* Image Preview */}
               <div className="w-full sm:w-36 h-36 shrink-0 flex items-center justify-center overflow-hidden rounded-xl border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
                 {subcategoryData.image ? (
                   <img
@@ -271,7 +261,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
                 )}
               </div>
 
-              {/* Upload */}
               <div className="flex-1 w-full">
                 <p className="text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
                   {t("editSubCategory.uploadTitle")}
@@ -314,14 +303,12 @@ const EditSubCategory = ({ close, data, fetchData }) => {
             </div>
           </div>
 
-          {/* Categories */}
           <div className="grid gap-2">
             <label className="text-sm font-semibold text-gray-700 dark:text-gray-200">
               {t("editSubCategory.categories")}
             </label>
 
             <div className="rounded-xl border border-gray-200 dark:border-neutral-700 overflow-hidden focus-within:border-green-500 dark:focus-within:border-blue-500 transition-all">
-              {/* Selected Categories */}
               <div className="flex flex-wrap gap-2 p-3 min-h-14">
                 {subcategoryData.category.length > 0 ? (
                   subcategoryData.category.map((cat) => (
@@ -353,7 +340,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
                 )}
               </div>
 
-              {/* Category Select */}
               <div className="border-t border-gray-200 dark:border-neutral-700">
                 <select
                   defaultValue=""
@@ -381,7 +367,6 @@ const EditSubCategory = ({ close, data, fetchData }) => {
             </p>
           </div>
 
-          {/* Footer */}
           <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-neutral-800">
             <button
               type="button"

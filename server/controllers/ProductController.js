@@ -176,7 +176,6 @@ export const getproductDetails = async (req,res)=>{
   }
 }
 
-// update prosuct
 
 export const updateProductDetails = async (req,res)=>{
   try{
@@ -208,7 +207,6 @@ export const updateProductDetails = async (req,res)=>{
 }
 
 
-// delete product
 
 export const deleteProductDetails = async (req,res)=>{
 try{
@@ -239,7 +237,6 @@ catch(error){
 }
 
 
-// search product
 
 export const searchProduct = async(req,res)=>{
   try{

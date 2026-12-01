@@ -30,7 +30,6 @@ const Dashboard = () => {
           <UserMenu />
         </aside>
 
-        {/* Dashboard Content */}
         <main className="min-h-[75vh] w-full min-w-0 bg-white p-4 dark:bg-gray-800">
           <Outlet />
         </main>

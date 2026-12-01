@@ -29,7 +29,6 @@ app.use(
     origin: process.env.FRONTEND_URL,
   }),
 );
-// Stripe Webhook must receive the raw request body
 app.use(
   "/api/order/webhook",
   express.raw({ type: "application/json" })
@@ -41,7 +40,6 @@ app.use(morgan());
 app.use(
   helmet({
     crossOriginResourcePolicy: false,
-    // contentSecurityPolicy: false,
   }),
 );
 
@@ -49,7 +47,6 @@ app.use(
 const PORT = process.env.PORT || 8080;
 
 app.get("/", (request, response) => {
-  ///server to client
   response.json({
     message: "Server is running " + PORT,
   });

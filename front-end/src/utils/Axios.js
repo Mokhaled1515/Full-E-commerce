@@ -31,9 +31,6 @@ Axios.interceptors.request.use(
       orginRequest.retry = true;
 
       const refreshToken = localStorage.getItem("refreshToken");
-      // refreshToken gded
-
-      // refreshTooken qdeem
 
       if (refreshToken) {
         const newAccessToken = await refreshAccessToken(refreshToken);

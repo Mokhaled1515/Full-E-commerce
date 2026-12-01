@@ -40,7 +40,6 @@ i18n.on("languageChanged", (language) => {
   updateDocumentLanguage(language);
 });
 
-// Apply the saved language when the application starts
 updateDocumentLanguage(savedLanguage);
 
 export default i18n;

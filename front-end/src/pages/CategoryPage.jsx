@@ -51,7 +51,6 @@ const CategoryPage = ({ fetchCategory }) => {
     setcategoryData(allCategory || []);
   }, [allCategory]);
 
-  // Get localized category name
   const getCategoryName = (category) => {
     if (isArabic) {
       return category?.nameAr || category?.name || "";
@@ -60,7 +59,6 @@ const CategoryPage = ({ fetchCategory }) => {
     return category?.nameEn || category?.name || "";
   };
 
-  // Add Category
   const handleAddCategory = (newCategory) => {
     if (!newCategory) return;
 
@@ -75,7 +73,6 @@ const CategoryPage = ({ fetchCategory }) => {
     });
   };
 
-  // Delete Category
   const handleDeleteCategory = async () => {
     if (!deleteCategory?._id) return;
 
@@ -98,20 +95,16 @@ const CategoryPage = ({ fetchCategory }) => {
           responseData.message || t("categoryPage.deleteSuccess")
         );
 
-        // Remove category immediately from UI
         setcategoryData((prev) =>
           prev.filter(
             (category) => category._id !== deletedCategoryId
           )
         );
 
-        // Close confirmation modal
         setopenConfirmBoxDelete(false);
 
-        // Clear selected category
         setdeleteCategory({ _id: "" });
 
-        // Refresh categories from server
         if (fetchCategory) {
           await fetchCategory();
         }
@@ -132,7 +125,6 @@ const CategoryPage = ({ fetchCategory }) => {
       dir={isArabic ? "rtl" : "ltr"}
       className="w-full min-h-full p-3 sm:p-5 lg:p-6"
     >
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
         <div className="min-w-0">
           <div className="flex items-center gap-2 mb-1.5">
@@ -160,7 +152,6 @@ const CategoryPage = ({ fetchCategory }) => {
         </button>
       </div>
 
-      {/* Category Count */}
       <div className="flex items-center gap-3 mb-6 p-4 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-sm w-full sm:w-fit min-w-[190px]">
         <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-green-100 dark:bg-blue-900/40">
           <FiLayers className="text-green-600 dark:text-blue-400 text-xl" />
@@ -177,7 +168,6 @@ const CategoryPage = ({ fetchCategory }) => {
         </div>
       </div>
 
-      {/* Categories Grid */}
       {!categorydata.length && !loading ? (
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-700 p-5 sm:p-8">
           <NoData />
@@ -189,7 +179,6 @@ const CategoryPage = ({ fetchCategory }) => {
               key={category._id}
               className="group min-w-0 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
-              {/* Image */}
               <div className="relative w-full aspect-square bg-gray-50 dark:bg-gray-800 p-4 sm:p-5 overflow-hidden">
                 {category.image ? (
                   <img
@@ -205,7 +194,6 @@ const CategoryPage = ({ fetchCategory }) => {
                 )}
               </div>
 
-              {/* Category Info */}
               <div className="p-3 sm:p-4">
                 <h3
                   className="font-semibold text-gray-800 dark:text-white text-sm sm:text-base text-center truncate mb-4"
@@ -214,7 +202,6 @@ const CategoryPage = ({ fetchCategory }) => {
                   {getCategoryName(category)}
                 </h3>
 
-                {/* Actions */}
                 <div className="flex flex-col min-[400px]:flex-row gap-2">
                   <button
                     type="button"
@@ -247,10 +234,8 @@ const CategoryPage = ({ fetchCategory }) => {
         </div>
       )}
 
-      {/* Loading */}
       {loading && <Loading />}
 
-      {/* Upload Modal */}
       {openUploadCategory && (
         <UploadCategoryModel
           fetchData={fetchCategory}
@@ -259,7 +244,6 @@ const CategoryPage = ({ fetchCategory }) => {
         />
       )}
 
-      {/* Edit Modal */}
       {openEdit && (
         <EditCategory
           data={editData}
@@ -268,7 +252,6 @@ const CategoryPage = ({ fetchCategory }) => {
         />
       )}
 
-      {/* Delete Confirmation */}
       {openConfirmBoxDelete && (
         <ConfirmBox
           close={() => setopenConfirmBoxDelete(false)}

@@ -167,87 +167,6 @@ const UserProfileAvatarEdit = ({ close }) => {
     close?.();
   };
 
-  // const handleSave = async () => {
-  //   if (!imageRef.current || !imageDimensions || !previewUrl) {
-  //     toast.error(t("avatarEdit.selectImageFirst"));
-  //     return;
-  //   }
-
-  //   try {
-  //     setLoading(true);
-
-  //     const canvas = document.createElement("canvas");
-  //     const context = canvas.getContext("2d");
-
-  //     if (!context) {
-  //       throw new Error(t("avatarEdit.processError"));
-  //     }
-
-  //     const outputSize = 512;
-  //     canvas.width = outputSize;
-  //     canvas.height = outputSize;
-
-  //     const sourceX =
-  //       ((imageWidth - SIZE) / 2 - position.x) / scale;
-
-  //     const sourceY =
-  //       ((imageHeight - SIZE) / 2 - position.y) / scale;
-
-  //     const sourceWidth = SIZE / scale;
-  //     const sourceHeight = SIZE / scale;
-
-  //     context.drawImage(
-  //       imageRef.current,
-  //       sourceX,
-  //       sourceY,
-  //       sourceWidth,
-  //       sourceHeight,
-  //       0,
-  //       0,
-  //       outputSize,
-  //       outputSize
-  //     );
-
-  //     const blob = await new Promise((resolve) => {
-  //       canvas.toBlob(resolve, "image/jpeg", 0.92);
-  //     });
-
-  //     if (!blob) {
-  //       throw new Error(t("avatarEdit.cropError"));
-  //     }
-
-  //     const formData = new FormData();
-  //     formData.append("avatar", blob, "profile-avatar.jpg");
-
-  //     const response = await Axios({
-  //       ...SummaryApi.uploadAvatar,
-  //       data: formData,
-  //     });
-
-  //     const responseData = response.data;
-
-  //     if (responseData.success) {
-  //       dispatch(updateAvatar(responseData.data.avatar));
-
-  //       toast.success(
-  //         responseData.message || t("avatarEdit.updateSuccess")
-  //       );
-
-  //       close?.();
-  //     } else {
-  //       toast.error(
-  //         responseData.message || t("avatarEdit.updateFailed")
-  //       );
-  //     }
-  //   } catch (error) {
-  //     AxiosToastError(error);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
-
-
   const handleSave = async () => {
     if (!imageRef.current || !imageDimensions || !previewUrl) {
       toast.error(t("avatarEdit.selectImageFirst"));
@@ -341,7 +260,6 @@ const UserProfileAvatarEdit = ({ close }) => {
         "
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-5 py-4 dark:border-neutral-800">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-green-600 dark:bg-blue-500/10 dark:text-blue-400">
@@ -370,11 +288,9 @@ const UserProfileAvatarEdit = ({ close }) => {
           </button>
         </div>
 
-        {/* Content */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="flex flex-col items-center gap-5 p-4 sm:p-5">
 
-            {/* Image Preview */}
             <div className="flex w-full flex-col items-center gap-3">
               <div
                 className="
@@ -426,7 +342,6 @@ const UserProfileAvatarEdit = ({ close }) => {
               </p>
             </div>
 
-            {/* Zoom Controls */}
             {previewUrl && (
               <div className="w-full rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-neutral-700 dark:bg-neutral-800/70">
                 <div className="mb-4 flex items-center justify-between">
@@ -466,7 +381,6 @@ const UserProfileAvatarEdit = ({ close }) => {
               </div>
             )}
 
-            {/* Select Image */}
             <input
               ref={fileInputRef}
               type="file"
@@ -501,7 +415,6 @@ const UserProfileAvatarEdit = ({ close }) => {
           </div>
         </div>
 
-        {/* Footer */}
         <div className="flex shrink-0 gap-3 border-t border-gray-100 bg-white p-3 sm:p-4 dark:border-neutral-800 dark:bg-neutral-900">
           <button
             type="button"

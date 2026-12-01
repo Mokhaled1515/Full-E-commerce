@@ -3,7 +3,6 @@ import AnalyticsEventModel from "../models/analyticsEvent.model.js";
 import OrderModel from "../models/order.model.js";
 import UserModel from "../models/user.models.js";
 
-// تسجيل زيارة جديدة
 export const trackPageViewController = async (req, res) => {
   try {
     const { visitorId, page } = req.body;
@@ -43,7 +42,6 @@ export const trackPageViewController = async (req, res) => {
   }
 };
 
-// جلب إحصائيات الموقع للأدمن
 export const getWebsiteStatisticsController = async (req, res) => {
   try {
     const period = req.query.period || "7days";
@@ -97,15 +95,12 @@ export const getWebsiteStatisticsController = async (req, res) => {
       }),
     ]);
 
-    // عدد الزوار الفريدين
     const uniqueVisitors = new Set(
       events.map((event) => event.visitorId)
     ).size;
 
-    // عدد مشاهدات الصفحات
     const pageViews = events.length;
 
-    // تجميع سجلات المنتجات التابعة لنفس الطلب
     const orderGroups = new Map();
 
     orders.forEach((item) => {
@@ -121,13 +116,11 @@ export const getWebsiteStatisticsController = async (req, res) => {
 
     const uniqueOrders = Array.from(orderGroups.values());
 
-    // المدفوع إلكترونيًا فقط
     const paidOrders = uniqueOrders.filter(
       (order) =>
         String(order.paymentStatus).toLowerCase() === "paid"
     );
 
-    // الدفع عند الاستلام
     const cashOnDeliveryOrders = uniqueOrders.filter(
       (order) =>
         String(order.paymentStatus).toUpperCase() ===
@@ -144,13 +137,11 @@ export const getWebsiteStatisticsController = async (req, res) => {
       0
     );
 
-    // إجمالي الكميات المطلوبة
     const productsSold = orders.reduce(
       (total, item) => total + Number(item.quantity || 0),
       0
     );
 
-    // أكثر المنتجات طلبًا
     const productsMap = new Map();
 
     orders.forEach((item) => {
@@ -173,7 +164,6 @@ export const getWebsiteStatisticsController = async (req, res) => {
       .sort((a, b) => b.quantity - a.quantity)
       .slice(0, 5);
 
-    // تجميع الزيارات والطلبات حسب اليوم
     const dailyStatistics = new Map();
 
     const getDayKey = (date) => {
