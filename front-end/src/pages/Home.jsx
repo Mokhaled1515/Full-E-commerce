@@ -1,7 +1,7 @@
 
 
 import React from "react";
-import Banner from "../assets/bann.jpg";
+import Banner from "../assets/NOURY Fresh Market Banner.png";
 import BannerMobile from "../assets/5939551_3075966.jpg";
 import { useSelector } from "react-redux";
 import { validURLConvert } from "../utils/ValidUrlConverter";
