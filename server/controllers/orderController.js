@@ -200,8 +200,34 @@ const getOrderProductItems = async ({
   return productList;
 };
 
+// export async function webhookStripe(request, response) {
+//   const event = request.body;
+
+//   console.log("Stripe event:", event.type);
+
+//   try {
+//     switch (event.type) {
+
+
 export async function webhookStripe(request, response) {
-  const event = request.body;
+  let event;
+
+  // Verify Stripe webhook signature
+  try {
+    const signature = request.headers["stripe-signature"];
+
+    event = Stripe.webhooks.constructEvent(
+      request.body,
+      signature,
+      process.env.STRIPE_ENDPOINT_WEBHOOK_SECRET_KEY
+    );
+  } catch (error) {
+    console.error("Stripe Signature Verification Failed:", error.message);
+
+    return response.status(400).send(
+      `Webhook Error: ${error.message}`
+    );
+  }
 
   console.log("Stripe event:", event.type);
 
@@ -262,6 +288,7 @@ export async function webhookStripe(request, response) {
     });
   }
 }
+
 export async function getOrderDetailsController(req, res) {
   try {
     const userId = req.userId;

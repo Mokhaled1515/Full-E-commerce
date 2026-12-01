@@ -433,7 +433,8 @@ export async function refreshTokenn(req, res) {
         success: false,
       });
     }
-    const userId = verifyToken?._id;
+    // const userId = verifyToken?._id;
+    const userId = verifyToken?.id;
     const newAccessToken = await newgenerateAccess(userId);
     const cookieOptionn = {
       httpOnly: true,
