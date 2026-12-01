@@ -1,7 +1,5 @@
 
-// export const baseURL = "https://full-e-commerce-production.up.railway.app";
-// export const baseURL = "http://localhost:8080";
-export const baseURL = "https://full-e-commerce-production-2d8467f3.up.railway.app";
+export const baseURL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 const SummaryApi = {
   register: {
     url: "/api/user/register",
