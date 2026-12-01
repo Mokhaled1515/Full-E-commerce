@@ -69,6 +69,10 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: "",
     },
+    forgot_password_verified: {
+      type: Boolean,
+      default: false,
+    },
     role: {
       type: String,
       enum: ["ADMIN", "USER"],
